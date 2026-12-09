@@ -175,9 +175,26 @@ def _save_script(v: dict, script: dict):
     (Path(v["dir"]) / "script.json").write_text(json.dumps(script, indent=1, ensure_ascii=False))
 
 
+def _checked(v: dict, sc: dict) -> dict:
+    """Fact-check a script, keeping it on disk first so a budget pause can resume from the check."""
+    from .production import script as S
+    sc["id"], sc["kind"] = v["id"], v["kind"]
+    _save_script(v, dict(sc, _pending_factcheck=True))
+    sc = S.fact_check(sc, v["id"], save=lambda x: _save_script(v, dict(x, id=v["id"], kind=v["kind"])))
+    sc["id"], sc["kind"] = v["id"], v["kind"]
+    return sc
+
+
 def stage_script(v: dict) -> dict:
     from .production import script as S
     from .research import ideas
+    pending = _load_script(v)
+    if pending and pending.get("_pending_factcheck"):
+        # written (or repaired) and paid for in an earlier run; only the fact-check is missing
+        sc = _checked(v, pending)
+        _save_script(v, sc)
+        db.update_video(v["id"], status="scripted", title=sc.get("chosen_title") or v["title"])
+        return sc
     if v["kind"] == "short" and v.get("parent_id"):
         parent = db.get_video(v["parent_id"])
         pscript = _load_script(parent) if parent else None
@@ -197,7 +214,7 @@ def stage_script(v: dict) -> dict:
             pk = ideas.pick("long")
             nxt = {"title": pk["title"]} if pk else None
         sc = S.write_script(idea, v["kind"], nxt["title"] if nxt else "", v["id"])
-        sc = S.fact_check(sc, v["id"])
+        sc = _checked(v, sc)
     sc["id"], sc["kind"] = v["id"], v["kind"]
     _save_script(v, sc)
     db.update_video(v["id"], status="scripted", title=sc.get("chosen_title") or v["title"])
@@ -254,13 +271,21 @@ def _video_cost(vid: str) -> float:
 
 def produce_one(vid: str) -> str:
     v = db.get_video(vid)
-    attempts = (v["attempts"] or 0) + 1
+    before = v["attempts"] or 0
+    attempts = before + 1
     db.update_video(vid, attempts=attempts)
     status = v["status"]
     try:
         script = _load_script(v)
         if status in ("planned", "qc_failed") or script is None:
-            if status == "qc_failed" and script is not None:
+            if script is not None and script.get("_pending_factcheck"):
+                done = job(vid, "factcheck")
+                script = _checked(v, script)
+                _save_script(v, script)
+                if status == "planned":
+                    db.update_video(vid, status="scripted", title=script.get("chosen_title") or v["title"])
+                done()
+            elif status == "qc_failed" and script is not None:
                 from .production import script as S
                 done = job(vid, "repair")
                 old_fc = script.get("_factcheck") or {}
@@ -273,8 +298,7 @@ def produce_one(vid: str) -> str:
                 if old_fc.get("inherited_from_parent"):
                     script["_factcheck"] = old_fc            # a Short cut from a checked long video
                 elif v["kind"] == "long" or old_fc.get("items") or not manual:
-                    script = S.fact_check(script, vid)       # every repaired script is checked again
-                    script["id"], script["kind"] = vid, v["kind"]
+                    script = _checked(v, script)             # every repaired script is checked again
                 _save_script(v, script)
                 done()
             else:
@@ -300,7 +324,8 @@ def produce_one(vid: str) -> str:
             db.log(lvl, "produce", f"{vid}: QC failed: {'; '.join(res['errors'])[:300]}")
         return "ready" if res["passed"] else "qc_failed"
     except costs.BudgetExceeded as e:
-        db.log("warn", "produce", f"{vid}: paused by budget guard: {e}")
+        db.update_video(vid, attempts=before)   # a budget pause is not a failed try
+        db.log("warn", "produce", f"{vid}: paused by budget guard (continues when the budget allows): {e}")
         return "budget"
     except Exception as e:
         failed = attempts >= MAX_ATTEMPTS

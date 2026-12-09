@@ -288,10 +288,11 @@ def repair(script: dict, problems: list[str], kind: str, video_id: str | None) -
     return fixed
 
 
-def fact_check(script: dict, video_id: str | None = None, _round: int = 0) -> dict:
+def fact_check(script: dict, video_id: str | None = None, _round: int = 0, save=None) -> dict:
     """Independent second pass with web search over every factual sentence.
     If claims are wrong, the script is repaired and then checked again (once), so the stored
-    result always describes the script that will be rendered."""
+    result always describes the script that will be rendered. `save(script)` keeps the repaired
+    script on disk before the second check, so a budget pause never throws paid work away."""
     narration = "\n".join(f"[{i}] {s.get('narration', '')}" for i, s in enumerate(script["scenes"]))
     prompt = f"""You are a strict fact-checker for a finance education channel. Check every factual claim in this
 narration and these on-screen sources. Calculations based on clearly stated assumptions are fine (mark verified
@@ -314,7 +315,10 @@ NARRATION:
         script = repair(script, problems, kind, video_id)
         script["kind"] = kind
         script["_factcheck_history"] = history + [res]
+        if save:
+            save(dict(script, _pending_factcheck=True))
         return fact_check(script, video_id, _round=1)
+    script.pop("_pending_factcheck", None)
     return script
 
 

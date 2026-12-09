@@ -100,5 +100,42 @@ class FactCheck(unittest.TestCase):
         self.assertEqual(out["_factcheck"], wrong)   # still wrong: QC will block it
 
 
+class BudgetPause(unittest.TestCase):
+    """A budget pause keeps the paid repair and does not use up a try."""
+
+    def test_repaired_script_survives_a_budget_pause(self):
+        import json
+        from pathlib import Path
+        from unittest import mock
+        from ytauto import costs, pipeline
+        from ytauto.production import script as S
+        vid = "2099-01-01-long-budget-pause-test"
+        d = Path(tempfile.mkdtemp())
+        db.ex("INSERT INTO videos(id,kind,status,slot_at,dir,attempts,title,created_at,updated_at) VALUES(?,?,?,?,?,?,?,?,?)",
+              (vid, "long", "qc_failed", "2099-01-01T20:00:00+00:00", str(d), 1, "t", db.now(), db.now()))
+        db.update_video(vid, qc={"errors": ["1 claim(s) flagged wrong by fact-check"]})
+        wrong = {"items": [{"claim": "x", "status": "wrong", "correction": "y", "evidence_url": "u"}]}
+        (d / "script.json").write_text(json.dumps({"kind": "long", "scenes": [{"narration": "orig"}], "_factcheck": wrong}))
+        fixed = {"kind": "long", "scenes": [{"narration": "fixed"}]}
+        with mock.patch.object(S, "repair", return_value=dict(fixed)) as rep, \
+                mock.patch.object(S.llm, "generate_json", side_effect=costs.BudgetExceeded("limit")):
+            self.assertEqual(pipeline.produce_one(vid), "budget")
+        self.assertEqual(rep.call_count, 1)
+        self.assertEqual(db.get_video(vid)["attempts"], 1)
+        saved = json.loads((d / "script.json").read_text())
+        self.assertTrue(saved["_pending_factcheck"])
+        self.assertEqual(saved["scenes"][0]["narration"], "fixed")
+        # next run: no second repair, only the check
+        ok = {"items": [{"claim": "y", "status": "verified", "correction": "", "evidence_url": "u"}]}
+        with mock.patch.object(S, "repair") as rep2, \
+                mock.patch.object(S.llm, "generate_json", return_value=ok), \
+                mock.patch.object(pipeline, "stage_render", side_effect=costs.BudgetExceeded("stop here")):
+            self.assertEqual(pipeline.produce_one(vid), "budget")
+        self.assertEqual(rep2.call_count, 0)
+        saved = json.loads((d / "script.json").read_text())
+        self.assertNotIn("_pending_factcheck", saved)
+        self.assertEqual(saved["_factcheck"], ok)
+
+
 if __name__ == "__main__":
     unittest.main()
