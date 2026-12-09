@@ -64,7 +64,8 @@ def _status() -> str:
 def _queue() -> str:
     rows = db.q("SELECT id, kind, status, slot_at FROM videos WHERE status NOT IN ('published','cancelled') "
                 "ORDER BY slot_at LIMIT 15")
-    return "\n".join(f"{(r['slot_at'] or '')[:16]} {r['kind']:5} {r['status']:9} {r['id'][11:50]}" for r in rows) or "Kuyruk boş"
+    return "\n".join(f"{config.local_time(r['slot_at'])} {r['kind']} {r['status']} {r['id'][11:50]}"
+                     for r in rows) or "Kuyruk boş"
 
 
 def _drafts() -> str:

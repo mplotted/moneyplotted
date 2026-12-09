@@ -224,8 +224,15 @@ def upload(video_id: str) -> str:
         except Exception as e:
             db.log("warn", "youtube", f"{video_id}: {step.__name__} failed: {e}")
     if not audited:
-        db.log("action", "youtube", f"{video_id}: ÖZEL olarak yüklendi. YouTube Studio'da {slot} UTC için zamanlayın "
-               f"(API denetimi bekleniyor). https://studio.youtube.com/video/{yid}/edit", {"youtube_id": yid})
+        title = (v.get("meta") or {}).get("title") or v.get("title") or video_id
+        when = config.local_time(slot, with_us=True) if slot else "en kısa sürede"
+        db.log("action", "youtube",
+               f"YAYIN SAATİ: \"{title}\" ({'Short' if v['kind'] == 'short' else 'uzun video'}) özel olarak yüklendi.\n"
+               f"Zamanlayın: {when}.\n"
+               "YouTube Studio'da videoyu açın → Görünürlük → Zamanla → bu tarih ve saati girin "
+               "(saat dilimi İstanbul, GMT+3) → Zamanla.\n"
+               "Bu saat geçtiyse videoyu hemen Herkese açık yapın.\n"
+               f"https://studio.youtube.com/video/{yid}/edit", {"youtube_id": yid})
     return yid
 
 

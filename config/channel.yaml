@@ -11,6 +11,7 @@ channel:
   audience_regions: ["US", "GB", "CA", "AU"]
   category_id: "27"            # Education
   timezone_audience: "America/New_York"
+  timezone_owner: "Europe/Istanbul"   # times in Telegram messages and Studio instructions
   disclaimer: "Not financial advice. For education and entertainment only."
   ai_disclosure: "Visuals are generated from data; narration uses a synthetic (AI) voice."
 

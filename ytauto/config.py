@@ -103,3 +103,27 @@ def set_override(path: str, value: Any):
 
 
 _load_dotenv(data_dir() / "secrets.env")
+
+
+_GUN = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+
+
+def local_time(iso: str | None, with_us: bool = False) -> str:
+    """A UTC ISO time as the owner reads it: '10.12.2026 Perşembe 23:00' (Türkiye by default),
+    optionally followed by the audience time ('ABD Doğu 15:00')."""
+    if not iso:
+        return "-"
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    try:
+        dt = datetime.fromisoformat(str(iso))
+    except ValueError:
+        return str(iso)[:16]
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    o = dt.astimezone(ZoneInfo(get("channel.timezone_owner", "Europe/Istanbul")))
+    out = f"{o:%d.%m.%Y} {_GUN[o.weekday()]} {o:%H:%M}"
+    if with_us:
+        a = dt.astimezone(ZoneInfo(get("channel.timezone_audience", "America/New_York")))
+        out += f" Türkiye saati (ABD Doğu {a:%H:%M})"
+    return out

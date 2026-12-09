@@ -23,12 +23,12 @@ def status_text() -> str:
     nxt = db.q1("SELECT id, slot_at FROM videos WHERE status IN ('ready','scheduled') ORDER BY slot_at LIMIT 1")
     fmt = lambda s: ", ".join(f"{k} {v}" for k, v in c.get(s, {}).items()) or "0"
     lines = [
-        f"{'▶️ çalışıyor' if config.get('automation.enabled', True) else '⏸ durduruldu'} | son döngü {str(last.get('at', '-'))[:16]} UTC",
+        f"{'▶️ çalışıyor' if config.get('automation.enabled', True) else '⏸ durduruldu'} | son döngü {config.local_time(last.get('at'))}",
         f"Abone {info.get('subs', '-')} | izlenme {info.get('views', '-')} | video {info.get('videos', '-')}",
         f"Hazır: {fmt('ready')} | yüklendi/planlı: {fmt('scheduled')} | üretimde: "
         f"{sum(sum(c.get(s, {}).values()) for s in ('planned', 'scripted', 'rendered'))}",
         f"Yayında: {fmt('published')} | QC hatası: {fmt('qc_failed')} | başarısız: {fmt('failed')}",
-        f"Sıradaki: {nxt['id'][11:60]} @ {nxt['slot_at'][:16]} UTC" if nxt else "Sıradaki: hazır video yok",
+        f"Sıradaki: {nxt['id'][11:60]} @ {config.local_time(nxt['slot_at'])} (TR)" if nxt else "Sıradaki: hazır video yok",
         f"Harcama bugün ${costs.spent('day'):.2f}/{config.get('budget.daily_usd')} | ay ${costs.spent('month'):.2f}/{config.get('budget.monthly_usd')}",
         f"YouTube kotası bugün {costs.quota_used()}/{costs.YT_DAILY_QUOTA}",
     ]
