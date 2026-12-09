@@ -45,9 +45,16 @@ def sync(days: int = 90) -> dict:
     res = _q(yta, startDate="2020-01-01", endDate=end, dimensions="video", sort="-views", maxResults=200,
              metrics="views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,"
                      "subscribersGained,subscribersLost")
-    imp = {r["video"]: r for r in _rows(_q(yta, startDate="2020-01-01", endDate=end, dimensions="video",
-                                             sort="-videoThumbnailImpressions", maxResults=200,
-                                             metrics="videoThumbnailImpressions,videoThumbnailImpressionsClickRate"))}
+    imp = {}
+    if (db.get_setting("analytics_impressions_retry") or "") <= end:
+        try:   # impressions/CTR are not offered for every channel; when refused, ask again in a week
+            raw = yta.reports().query(ids="channel==MINE", startDate="2020-01-01", endDate=end, dimensions="video",
+                                      sort="-videoThumbnailImpressions", maxResults=200,
+                                      metrics="videoThumbnailImpressions,videoThumbnailImpressionsClickRate").execute()
+            imp = {r["video"]: r for r in _rows(raw)}
+        except Exception as e:
+            db.set_setting("analytics_impressions_retry", (today + timedelta(days=7)).isoformat())
+            db.log("info", "analytics", f"impressions/CTR not available from the API yet; trying again in 7 days ({e})"[:300])
     n = 0
     for r in _rows(res):
         v = ours.get(r["video"])

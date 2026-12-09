@@ -218,7 +218,9 @@ def upload(video_id: str) -> str:
     db.log("info", "youtube", f"{video_id}: uploaded as {yid} ({'scheduled ' + slot if 'publishAt' in status else 'private'})")
 
     # follow-up calls are best effort: a failure here never re-uploads the video
-    for step in (_set_thumbnail, _set_captions, _add_playlist, _first_comment):
+    # the first comment waits until the video is public (YouTube refuses comments on private videos):
+    # sync_status() posts it when it sees the video go public
+    for step in (_set_thumbnail, _set_captions, _add_playlist):
         try:
             step(yt, yid, v)
         except Exception as e:
@@ -261,19 +263,28 @@ def _add_playlist(yt, yid, v):
     name = "One-Chart Shorts" if v["kind"] == "short" else names.get(v.get("pillar"), None)
     if not name:
         return
+    from googleapiclient.errors import HttpError
     pid = ensure_playlist(name, yt)
     body = {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": yid}}}
-    _execute(yt.playlistItems().insert(part="snippet", body=body), "playlistItems.insert")
+    try:
+        _execute(yt.playlistItems().insert(part="snippet", body=body), "playlistItems.insert")
+    except HttpError as e:
+        if e.resp.status != 409:   # 409 alreadyExists: the video is already in the playlist, which is the goal
+            raise
 
 
 def _first_comment(yt, yid, v):
-    text = v["meta"].get("pinned_comment")
-    if not text or not config.get("publishing.post_comment", True):
+    """One factual first comment from the channel (the sources / a question), only on a public video."""
+    text = (v.get("meta") or {}).get("pinned_comment")
+    if not text or not config.get("publishing.post_comment", True) or (v.get("meta") or {}).get("comment_posted"):
         return
     ch = db.get_setting("channel_info") or channel_info(yt)
     body = {"snippet": {"channelId": ch["id"], "videoId": yid,
                         "topLevelComment": {"snippet": {"textOriginal": text}}}}
     _execute(yt.commentThreads().insert(part="snippet", body=body), "commentThreads.insert")
+    meta = dict(v.get("meta") or {})
+    meta["comment_posted"] = True
+    db.update_video(v["id"], meta=meta)
     db.log("action", "youtube", f"{v['id']}: ilk yorum gönderildi; Studio'da sabitleyin (API sabitleyemez)", {"youtube_id": yid})
 
 
@@ -326,6 +337,10 @@ def sync_status() -> int:
                 db.update_video(v["id"], status="published",
                                 published_at=it["snippet"].get("publishedAt", db.now()))
                 n += 1
+                try:
+                    _first_comment(yt, v["youtube_id"], db.get_video(v["id"]))
+                except Exception as e:
+                    db.log("warn", "youtube", f"{v['id']}: first comment failed: {e}")
     return n
 
 
