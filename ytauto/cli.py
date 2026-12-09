@@ -9,6 +9,7 @@
   status                       short status
   plan                         fill the publishing calendar
   produce [VIDEO_ID]           produce one video now (default: next due)
+  needs-render                 print yes/no: will this run produce a video (GitHub Actions installs ffmpeg only then)
   import-script FILE [--slot ISO] [--kind long] [--parent ID|last]   produce a hand-made/edited script
   publish VIDEO_ID             upload a ready video now
   cancel VIDEO_ID              un-schedule (kept private, never deleted). Asks for confirmation.
@@ -94,6 +95,9 @@ def main(argv=None):
         else:
             db.set_setting("force_produce", True)
             print(pipeline.produce_due())
+    elif c == "needs-render":
+        from . import pipeline
+        print("yes" if pipeline.needs_render() else "no")
     elif c == "import-script":
         print(import_script(a.args[0], a.slot, a.kind, a.parent or None))
     elif c == "publish":

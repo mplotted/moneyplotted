@@ -300,26 +300,45 @@ def produce_one(vid: str) -> str:
         return "error"
 
 
-def produce_due() -> list[tuple[str, str]]:
-    ahead = int(config.get("automation.produce_ahead_days", 3))
-    cap = int(config.get("automation.max_videos_per_cycle", 2))
-    force = bool(db.get_setting("force_produce", False))
-    if force:
-        ahead, cap = 60, 1
-        db.set_setting("force_produce", False)
+def _production_queue(ahead: int) -> list:
+    """Videos that the produce stage would work on now (no side effects)."""
     limit = (datetime.now(UTC) + timedelta(days=ahead)).isoformat()
     rows = db.q("SELECT id, kind, parent_id, status, attempts FROM videos WHERE status IN ('planned','scripted','rendered','qc_failed') "
                 "AND slot_at <= ? ORDER BY CASE kind WHEN 'long' THEN 0 ELSE 1 END, slot_at LIMIT 20", (limit,))
     out = []
     for r in rows:
-        if len(out) >= cap:
-            break
         if r["status"] == "qc_failed" and (r["attempts"] or 0) >= 2:
             continue  # waits for a human decision in the dashboard
         if r["parent_id"]:
             p = db.get_video(r["parent_id"])
             if not p or p["status"] in ("planned",):
                 continue
+        out.append(r)
+    return out
+
+
+def needs_render() -> bool:
+    """True when this run will produce a video (used by GitHub Actions to install ffmpeg only when needed)."""
+    force = bool(db.get_setting("force_produce", False))
+    return bool(_production_queue(60 if force else int(config.get("automation.produce_ahead_days", 3))))
+
+
+def produce_due() -> list[tuple[str, str]]:
+    ahead = int(config.get("automation.produce_ahead_days", 3))
+    cap = int(config.get("automation.max_videos_per_cycle", 2))
+    force = bool(db.get_setting("force_produce", False))
+    if force:
+        ahead, cap = 60, 1
+    if not shutil.which("ffmpeg"):
+        if _production_queue(ahead):
+            db.log("info", "produce", "ffmpeg is not installed in this run; production waits for the next run")
+        return []
+    if force:
+        db.set_setting("force_produce", False)
+    out = []
+    for r in _production_queue(ahead):
+        if len(out) >= cap:
+            break
         res = produce_one(r["id"])
         out.append((r["id"], res))
         if res == "budget":
