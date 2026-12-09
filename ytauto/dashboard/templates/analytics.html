@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Son 90 gün</h2>{% if daily %}<p class="small muted">Günlük izlenme</p>{{ spark_views|safe }}<p class="small muted">Günlük izlenme saati</p>{{ spark_hours|safe }}
+<div class="kpis" style="margin-top:10px"><div class="kpi"><div class="v">{{ daily|sum(attribute='views') }}</div><div class="l">İzlenme</div></div>
+<div class="kpi"><div class="v">{{ '%.0f'|format((daily|sum(attribute='minutes') or 0) / 60) }}</div><div class="l">İzlenme saati</div></div>
+<div class="kpi"><div class="v">{{ daily|sum(attribute='subs_gained') - daily|sum(attribute='subs_lost') }}</div><div class="l">Net abone</div></div>
+<div class="kpi"><div class="v">{{ pubs|length }}</div><div class="l">Yayınlanan video</div></div></div>
+{% else %}<p class="muted">Henüz veri yok. Kanal bağlandıktan ve video yayınlandıktan sonra her 12 saatte bir güncellenir.</p>{% endif %}</div>
+<div class="card"><h2>Videolar</h2><table><tr><th>Video</th><th>İzlenme</th><th>Ort.%</th><th>CTR</th></tr>
+{% for p in pubs %}<tr><td><a href="/videos/{{ p.id }}">{{ p.title[:55] }}</a></td><td class="mono">{{ p.m.views or 0 }}</td><td class="mono">{{ '%.0f'|format(p.m.avg_view_pct or 0) }}</td><td class="mono">{{ '%.1f'|format(p.m.ctr or 0) }}</td></tr>{% endfor %}</table></div>
+{% for kind, rows in bd.items() %}<div class="card"><h2>{{ {'traffic':'Trafik kaynakları','country':'Ülkeler','device':'Cihazlar','age_gender':'Yaş / cinsiyet'}.get(kind, kind) }}</h2>
+{% for r in rows[:8] %}<div class="row small"><div class="grow">{{ r.key }}</div><div class="mono">{{ '%.0f'|format(r.value) }}</div></div>{% endfor %}</div>{% endfor %}
+<div class="card"><h2>Öğrenilenler (sistemin içgörüleri)</h2>{% for i in insights %}<div class="row small"><div class="grow">💡 {{ i.text }}</div></div>{% else %}<p class="muted small">Yeterli veri biriktiğinde burada görünür.</p>{% endfor %}</div>
+<div class="card"><h2>Deneyler (başlık / kapak)</h2>{% for e in experiments %}<div class="row small"><div class="grow">{{ e.kind }} · {{ e.video_id }}<br><span class="muted">{{ e.before }} → {{ e.after }}</span></div><span class="pill">{{ e.result or 'sürüyor' }}</span></div>{% else %}<p class="muted small">Yok.</p>{% endfor %}</div>
+<div class="card"><h2>Karar günlüğü</h2>{% for d in decisions %}<div class="row small"><div class="grow">{{ d.summary }}<div class="muted">{{ d.ts|short }} · {{ d.kind }}</div></div></div>{% endfor %}</div>
+{% endblock %}

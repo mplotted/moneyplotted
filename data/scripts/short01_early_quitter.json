@@ -1,0 +1,121 @@
+{
+  "kind": "short",
+  "pillar": "math_of",
+  "sources": [
+    {
+      "id": "S1",
+      "name": "Aswath Damodaran, NYU Stern: Historical Returns on Stocks, Bonds and Bills (1928-2025)",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
+    },
+    {
+      "id": "S2",
+      "name": "Motley Fool Research: S&P 500 annual returns, Shiller data (6.64% real geometric, 1928-2025)",
+      "url": "https://www.fool.com/research/sp-500-annual-returns/"
+    },
+    {
+      "id": "S4",
+      "name": "All balances calculated by Money, Plotted: $200/month, end-of-month deposits, 7% effective annual real return, applied monthly (monthly rate = 1.07^(1/12) - 1)",
+      "url": ""
+    }
+  ],
+  "claims": [
+    {
+      "claim": "US stocks returned roughly 6.5-7% a year after inflation since 1928 (geometric)",
+      "source_id": "S1",
+      "verified": true
+    },
+    {
+      "claim": "All dollar figures are computed by code from stated assumptions",
+      "source_id": "S4",
+      "verified": true
+    }
+  ],
+  "tags": [
+    "compound interest",
+    "investing",
+    "personal finance",
+    "shorts"
+  ],
+  "description_intro": "$200 a month from 25 to 35, then nothing, vs $200 a month from 35 to 65. Assumes 7% a year after inflation.",
+  "pinned_comment": "",
+  "thumbnail_variants": [],
+  "end_screen_next": "",
+  "id": "short01-early-quitter",
+  "headline": "Invest 10 years, then stop. Still ahead at 65?",
+  "chosen_title": "Invest 10 years, then stop. Still ahead at 65?",
+  "title_options": [
+    "Invest 10 years, then stop. Still ahead at 65?"
+  ],
+  "hashtags": [
+    "#CompoundInterest",
+    "#Investing"
+  ],
+  "scenes": [
+    {
+      "type": "versus",
+      "kicker": "Same $200 a month",
+      "left": {
+        "title": "Invests 25 to 35",
+        "value": 24000,
+        "unit": "$",
+        "note": "then stops",
+        "color": "mint"
+      },
+      "right": {
+        "title": "Invests 35 to 65",
+        "value": 72000,
+        "unit": "$",
+        "note": "never stops",
+        "color": "sky"
+      },
+      "verdict": "Who has more at 65?",
+      "narration": "This saver invests $200 a month for ten years, then stops. This one invests the same $200 a month for thirty years. Who has more at 65?"
+    },
+    {
+      "type": "line_chart",
+      "kicker": "The race",
+      "title": "Balance by age",
+      "unit": "$",
+      "x_label": "Age",
+      "data": [
+        {
+          "calc": "fv_series",
+          "monthly": 200,
+          "rate": 0.07,
+          "start_age": 25,
+          "end_age": 65,
+          "stop_age": 35,
+          "name": "Stops at 35"
+        },
+        {
+          "calc": "fv_series",
+          "monthly": 200,
+          "rate": 0.07,
+          "start_age": 35,
+          "end_age": 65,
+          "from_age": 25,
+          "name": "Starts at 35",
+          "color_hex": "#4DA3FF"
+        }
+      ],
+      "gap": {
+        "between": [
+          0,
+          1
+        ]
+      },
+      "source": "Money, Plotted calculation: 7% real return",
+      "narration": "The early saver puts in $24,000 and then nothing at all. The late saver puts in $72,000. Watch the gap shrink, but it never closes."
+    },
+    {
+      "type": "big_number",
+      "kicker": "At 65",
+      "value": 26527,
+      "unit": "$",
+      "label": "How far ahead the early saver finishes",
+      "sublabel": "after investing $48,000 less",
+      "source": "Money, Plotted calculation: $200/month, 7% real return",
+      "narration": "At 65, the early saver is still about $26,500 ahead, after putting in $48,000 less. Assuming 7% a year after inflation. Full breakdown on the channel."
+    }
+  ]
+}

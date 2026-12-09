@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Kanal</h2><div class="kpis">
+<div class="kpi"><div class="v">{{ info.get('subs', '–') }}</div><div class="l">Abone</div></div>
+<div class="kpi"><div class="v">{{ info.get('views', '–') }}</div><div class="l">Toplam izlenme</div></div>
+<div class="kpi"><div class="v">{{ info.get('videos', '–') }}</div><div class="l">Video</div></div>
+<div class="kpi"><div class="v">{{ spent_month|money }}</div><div class="l">Bu ay harcama / {{ cfg('budget.monthly_usd') }}$</div></div></div>
+{% if daily %}<p class="small muted">Son 28 gün: günlük izlenme</p>{{ spark_views|safe }}<p class="small muted">Abone</p>{{ spark_subs|safe }}{% else %}
+<p class="muted small">Analiz verisi YouTube bağlanıp ilk videolar yayınlandıktan sonra gelir.</p>{% endif %}</div>
+
+<div class="card"><h2>Otomasyon</h2>
+<p class="small muted">Son döngü: {{ (last.at or '–')|short }} UTC</p>
+<div class="btns"><form method="post" action="/control"><input type="hidden" name="csrf" value="{{ csrf }}">
+{% if enabled %}<button class="d" name="action" value="stop">⏸ Durdur</button>{% else %}<button class="p" name="action" value="start">▶ Başlat</button>{% endif %}
+<button name="action" value="cycle">↻ Döngüyü şimdi çalıştır</button>
+<button class="a" name="action" value="produce_next">🎬 Sıradaki videoyu şimdi üret</button></form></div>
+<pre>{{ status }}</pre></div>
+
+<div class="card"><h2>YPP ilerlemesi</h2>
+{% set f = ypp.full %}
+{% for key, name in [('subs', 'Abone'), ('watch_hours', 'İzlenme saati (12 ay, uzun video)')] %}{% set x = f[key] %}
+<div class="small">{{ name }}: <b>{{ x.value }}</b> / {{ x.target }} <span class="muted">· tahmini: {{ x.eta }}</span></div>
+<div class="bar"><i style="width:{{ [100, (x.value / x.target * 100)]|min }}%"></i></div>{% endfor %}
+<div class="small">Shorts izlenme (90 gün): <b>{{ f.shorts_views_90d.value }}</b> / {{ f.shorts_views_90d.target }}</div>
+<div class="bar"><i style="width:{{ [100, (f.shorts_views_90d.value / f.shorts_views_90d.target * 100)]|min }}%;background:var(--sky)"></i></div>
+<p class="small muted">Genişletilmiş YPP (fan finansmanı): 500 abone + 3.000 saat + 90 günde 3 video. <a href="/money">Ayrıntı</a></p></div>
+
+{% if acts %}<div class="card"><h2>Sizden beklenenler</h2>{% for a in acts %}<div class="row"><div class="grow small">🟡 {{ a.message }}<div class="muted">{{ a.ts|short }}</div></div></div>{% endfor %}
+<form method="post" action="/control"><input type="hidden" name="csrf" value="{{ csrf }}"><button name="action" value="dismiss">Tümünü tamamlandı say</button></form></div>{% endif %}
+
+<div class="card"><h2>Sıradaki videolar</h2>{% for v in upcoming %}
+<a class="row" href="/videos/{{ v.id }}"><div class="grow"><div class="t">{{ '🎞' if v.kind == 'long' else '📱' }} {{ v.title }}</div>
+<div class="small muted">{{ v.slot_at|short }} UTC</div></div><span class="pill {{ 'on' if v.status == 'ready' else 'warn' if v.status == 'qc_failed' else '' }}">{{ STATUS_TR.get(v.status, v.status) }}</span></a>
+{% else %}<p class="muted">Kuyruk boş: bir sonraki döngü takvimi doldurur.</p>{% endfor %}</div>
+
+{% if errs %}<div class="card"><h2>Hatalar (48 saat)</h2>{% for e in errs %}<div class="row small"><div class="grow"><span class="err">{{ e.module }}</span> {{ e.message }}<div class="muted">{{ e.ts|short }}</div></div></div>{% endfor %}</div>{% endif %}
+{% endblock %}

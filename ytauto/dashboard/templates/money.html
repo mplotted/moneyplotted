@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Harcama</h2><div class="kpis">
+<div class="kpi"><div class="v">{{ spent_day|money }}</div><div class="l">Bugün / {{ cfg('budget.daily_usd') }}$</div></div>
+<div class="kpi"><div class="v">{{ spent_month|money }}</div><div class="l">Bu ay / {{ cfg('budget.monthly_usd') }}$</div></div>
+<div class="kpi"><div class="v">{{ quota_today }}</div><div class="l">YouTube kota / {{ quota_max }}</div></div>
+<div class="kpi"><div class="v">{{ rev|sum(attribute='usd')|money }}</div><div class="l">Toplam kayıtlı gelir</div></div></div>
+<div class="bar" style="margin-top:12px"><i style="width:{{ [100, spent_month / (cfg('budget.monthly_usd') or 1) * 100]|min }}%;background:var(--amber)"></i></div>
+<table>{% for p in by_provider %}<tr><td>{{ p.provider }}</td><td class="mono">{{ p.usd|money }}</td></tr>{% endfor %}</table>
+<p class="small muted">Bütçe dolunca ücretli çağrılar otomatik durur. Limitler Ayarlar'dan değiştirilebilir.</p></div>
+<div class="card"><h2>YPP</h2>{% for title, blk in [('Tam YPP (reklam geliri)', ypp.full), ('Genişletilmiş YPP (fan finansmanı)', ypp.expanded)] %}<b class="small">{{ title }}</b>
+{% for k, x in blk.items() %}<div class="small">{{ k }}: {{ x.value }} / {{ x.target }}{% if x.eta %} <span class="muted">· {{ x.eta }}</span>{% endif %}</div>
+<div class="bar"><i style="width:{{ [100, (x.value / x.target * 100) if x.target else 0]|min }}%"></i></div>{% endfor %}{% endfor %}
+<p class="small muted">Durum: tam {{ '✅ uygun' if ypp.eligible_full else '⏳' }} · genişletilmiş {{ '✅ uygun' if ypp.eligible_expanded else '⏳' }}. ETA'lar son 28 günün hızına dayalı tahmindir.</p></div>
+<div class="card"><h2>Gelir kaydı</h2><p class="small muted">AdSense, sponsorluk ve satış ortaklığı gelirleri API'den tam alınamaz; aylık olarak buraya girin.</p>
+<form method="post" action="/money/revenue"><input type="hidden" name="csrf" value="{{ csrf }}"><div class="grid2"><input name="month" placeholder="2027-03" required pattern="\d{4}-\d{2}">
+<select name="source"><option>adsense</option><option>sponsorship</option><option>affiliate</option><option>digital_product</option><option>memberships</option><option>other</option></select></div>
+<div class="grid2" style="margin-top:6px"><input name="usd" type="number" step="0.01" placeholder="USD" required><input name="notes" placeholder="Not"></div><p><button class="p">Kaydet</button></p></form>
+<table>{% for r in rev %}<tr><td>{{ r.month }}</td><td>{{ r.source }}</td><td class="mono">{{ r.usd|money }}</td><td class="small muted">{{ r.notes }}</td></tr>{% endfor %}</table></div>
+<div class="card"><h2>Günlük maliyet ve kota</h2><table><tr><th>Gün</th><th>USD</th></tr>{% for d in daily_cost %}<tr><td>{{ d.d }}</td><td class="mono">{{ d.usd|money }}</td></tr>{% endfor %}</table>
+<table style="margin-top:8px"><tr><th>Gün</th><th>API</th><th>Birim</th></tr>{% for q in quota %}<tr><td>{{ q.day }}</td><td>{{ q.api }}</td><td class="mono">{{ q.units }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

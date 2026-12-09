@@ -1,0 +1,105 @@
+{
+  "kind": "short",
+  "pillar": "math_of",
+  "sources": [
+    {
+      "id": "S1",
+      "name": "Aswath Damodaran, NYU Stern: Historical Returns on Stocks, Bonds and Bills (1928-2025)",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
+    },
+    {
+      "id": "S2",
+      "name": "Motley Fool Research: S&P 500 annual returns, Shiller data (6.64% real geometric, 1928-2025)",
+      "url": "https://www.fool.com/research/sp-500-annual-returns/"
+    },
+    {
+      "id": "S4",
+      "name": "Balances calculated by Money, Plotted: $200/month for 40 years, end-of-month deposits, 7% vs 6% effective annual real return (the 1% fee modelled as one percentage point off the return), applied monthly",
+      "url": ""
+    }
+  ],
+  "claims": [
+    {
+      "claim": "US stocks returned roughly 6.5-7% a year after inflation since 1928 (geometric)",
+      "source_id": "S1",
+      "verified": true
+    },
+    {
+      "claim": "All dollar figures are computed by code from stated assumptions",
+      "source_id": "S4",
+      "verified": true
+    }
+  ],
+  "tags": [
+    "compound interest",
+    "investing",
+    "personal finance",
+    "shorts"
+  ],
+  "description_intro": "$200 a month for 40 years at 7% a year after inflation, with and without a 1% annual fee.",
+  "pinned_comment": "",
+  "thumbnail_variants": [],
+  "end_screen_next": "",
+  "id": "short03-one-percent-fee",
+  "headline": "What a 1% fee costs over 40 years",
+  "chosen_title": "What a 1% fee costs over 40 years",
+  "title_options": [
+    "What a 1% fee costs over 40 years"
+  ],
+  "hashtags": [
+    "#InvestingFees",
+    "#IndexFunds"
+  ],
+  "scenes": [
+    {
+      "type": "versus",
+      "kicker": "Same saver, same 40 years",
+      "left": {
+        "title": "No annual fee",
+        "value": 494308,
+        "unit": "$",
+        "note": "7% a year",
+        "color": "mint"
+      },
+      "right": {
+        "title": "1% annual fee",
+        "value": 381536,
+        "unit": "$",
+        "note": "6% a year after fees",
+        "color": "coral"
+      },
+      "verdict": "One percent. Big difference.",
+      "narration": "Two people invest $200 a month for forty years. One pays no annual fee. The other pays 1% a year, so 7% becomes 6%."
+    },
+    {
+      "type": "big_number",
+      "kicker": "The cost of 1%",
+      "value": 112773,
+      "unit": "$",
+      "label": "lost to a 1% annual fee",
+      "sublabel": "over 40 years",
+      "source": "Money, Plotted calculation: $200/month, 7% vs 6% real return",
+      "narration": "That one percent costs about $113,000 by age 65."
+    },
+    {
+      "type": "donut",
+      "kicker": "Share of the balance",
+      "title": "Where the no-fee balance would go",
+      "center_label": "$494k",
+      "segments": [
+        {
+          "label": "You keep",
+          "value": 381536,
+          "color_hex": "#2EE59D"
+        },
+        {
+          "label": "Lost to the fee",
+          "value": 112773,
+          "color_hex": "#FF5A5F"
+        }
+      ],
+      "source": "Money, Plotted calculation",
+      "narration": "That's close to a quarter of the balance, gone, because fees compound too. Check what your funds charge. Full breakdown on the channel."
+    }
+  ]
+}

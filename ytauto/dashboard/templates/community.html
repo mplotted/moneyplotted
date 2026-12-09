@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Yorumlar ve yanıt taslakları</h2>
+<p class="small muted">Yanıtlar siz onaylamadan gönderilmez (Ayarlar'dan yalnızca basit sorular için otomatik yanıt açılabilir, günlük limitli). Spam yalnızca etiketlenir; gizleme/silme kararı sizindir.</p>
+{% for c in rows %}<div class="row" style="display:block"><div class="small muted">{{ c.author }} · {{ (c.published_at or '')|short }} · <span class="pill {{ 'warn' if c.category == 'correction' else 'off' if c.category == 'spam' else '' }}">{{ c.category or 'sınıflanmadı' }}</span> · {{ c.vtitle or c.video_id }}</div>
+<div>{{ c.text }}</div>
+{% if c.reply_status == 'draft' %}<form method="post" action="/community/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="comment_id" value="{{ c.comment_id }}">
+<textarea name="text" rows="3" style="min-height:70px;margin-top:6px">{{ c.reply_draft }}</textarea><div class="btns" style="margin-top:6px"><button class="p" name="action" value="approve">Yanıtı gönder</button><button name="action" value="skip">Atla</button></div></form>
+{% elif c.reply_status == 'posted' %}<div class="small ok">↪ {{ c.reply_draft }}</div>{% endif %}</div>{% else %}<p class="muted">Henüz yorum yok.</p>{% endfor %}</div>
+{% endblock %}

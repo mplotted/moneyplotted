@@ -1,0 +1,497 @@
+{
+ "id": "ep001-compound-interest",
+ "kind": "long",
+ "pillar": "math_of",
+ "title_options": [
+  "The Saver Who Quit at 35 Still Wins: Compound Interest, Plotted",
+  "$24,000 vs $72,000: Who Retires Richer? (Compound Interest Explained)",
+  "Why 10 Years of Waiting Costs You Half Your Retirement",
+  "Start Investing at 25 or 35? The Math, Plotted",
+  "Compound Interest Explained With Real Numbers (Not Hype)"
+ ],
+ "chosen_title": "The Saver Who Quit at 35 Still Wins: Compound Interest, Plotted",
+ "headline": "Invest for 10 years, then stop. You could still beat 30 years of investing.",
+ "hook": "Someone who invests $200 a month from 25 to 35 and then stops can end up with more at 65 than someone who invests from 35 all the way to 65.",
+ "thumbnail_variants": [
+  {
+   "style": "big_number",
+   "number": "$24K > $72K",
+   "text": "Quit at 35. Still won.",
+   "subtext": "7% after inflation"
+  },
+  {
+   "style": "chart",
+   "text": "10 years early beats 30 years late",
+   "number": "+$26,527"
+  },
+  {
+   "style": "versus",
+   "left": "Age 25",
+   "right": "Age 35",
+   "text": "Who retires richer?"
+  }
+ ],
+ "sources": [
+  {
+   "id": "S1",
+   "name": "Aswath Damodaran, NYU Stern: Historical Returns on Stocks, Bonds and Bills (1928-2025)",
+   "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
+  },
+  {
+   "id": "S2",
+   "name": "Motley Fool Research: S&P 500 annual returns, Shiller data (6.64% real geometric, 1928-2025)",
+   "url": "https://www.fool.com/research/sp-500-annual-returns/"
+  },
+  {
+   "id": "S3",
+   "name": "Quote Investigator: The Eighth Wonder of the World Is Compound Interest",
+   "url": "https://quoteinvestigator.com/2019/09/09/interest/"
+  },
+  {
+   "id": "S4",
+   "name": "All balances calculated by Money, Plotted: $200/month, end-of-month deposits, 7% effective annual real return, applied monthly (monthly rate = 1.07^(1/12) - 1)",
+   "url": ""
+  }
+ ],
+ "claims": [
+  {
+   "claim": "US stocks returned roughly 6.5-7% a year after inflation since 1928 (geometric)",
+   "source_id": "S1",
+   "verified": true
+  },
+  {
+   "claim": "No good evidence Einstein said the 'eighth wonder' quote; versions appear in 1910s-1920s newspaper ads",
+   "source_id": "S3",
+   "verified": true
+  },
+  {
+   "claim": "All dollar figures are computed by code from stated assumptions",
+   "source_id": "S4",
+   "verified": true
+  }
+ ],
+ "tags": [
+  "compound interest",
+  "compound interest explained",
+  "investing at 25 vs 35",
+  "when to start investing",
+  "retirement savings",
+  "personal finance",
+  "investing for beginners",
+  "rule of 72",
+  "index fund fees",
+  "how to become a millionaire",
+  "money explained",
+  "data visualization"
+ ],
+ "hashtags": [
+  "#CompoundInterest",
+  "#PersonalFinance",
+  "#Investing"
+ ],
+ "pinned_comment": "What age did you start investing, and what's stopping you if you haven't yet? The best questions become a \"Run the Numbers\" episode. All figures: $200/month, 7% a year after inflation (effective annual rate, applied monthly). Full sources are in the description.",
+ "end_screen_next": "Rent vs Buy: The Math Nobody Shows You",
+ "scenes": [
+  {
+   "type": "title",
+   "kicker": "The Math Of…",
+   "chapter": "The paradox",
+   "text": "Invest for 10 years, then stop. You could still beat someone who invested for 30.",
+   "highlight": [
+    "10",
+    "30."
+   ],
+   "narration": "Here's a strange result. Someone who invests $200 a month from age 25 to 35, and then never adds another cent, can end up with more money at 65 than someone who invests the same $200 every month from 35 all the way to 65. Ten years beats thirty. In the next few minutes, we'll plot exactly why, and what it means for you at any age."
+  },
+  {
+   "type": "versus",
+   "kicker": "Meet the savers",
+   "left": {
+    "title": "Early saver: 25 to 35",
+    "value": 24000,
+    "unit": "$",
+    "note": "Total money put in",
+    "color": "mint"
+   },
+   "right": {
+    "title": "Late saver: 35 to 65",
+    "value": 72000,
+    "unit": "$",
+    "note": "Total money put in",
+    "color": "sky"
+   },
+   "verdict": "Same investment. Who has more at 65?",
+   "narration": "Let's meet our two savers. The early saver puts in $200 a month for ten years. That's $24,000 in total. The late saver puts in the same $200 a month, but for thirty years. That's $72,000, three times as much. They own the same investment, and both check their balance at 65. So who ends up with more?"
+  },
+  {
+   "type": "bullets",
+   "kicker": "The rules",
+   "chapter": "The rules",
+   "title": "Our assumptions",
+   "items": [
+    "$200 invested at the end of every month",
+    "7% a year after inflation, applied monthly",
+    "All amounts in today's dollars",
+    "No withdrawals before 65"
+   ],
+   "source": "Damodaran, NYU Stern (1928-2025); Shiller data via Motley Fool",
+   "narration": "First, the rules. Both savers invest at the end of every month. Both earn 7% a year after inflation, which is close to what the US stock market has returned since 1928, roughly six and a half to 7% a year once you take inflation out. Because we remove inflation, every number in this video is in today's dollars. Real returns jump around a lot from year to year, and the past doesn't guarantee the future, so treat 7% as a planning assumption, not a promise."
+  },
+  {
+   "type": "big_number",
+   "kicker": "Reality check",
+   "value": 6.58,
+   "unit": "$",
+   "decimals": 2,
+   "label": "$200 a month is about this much per day",
+   "sublabel": "$2,400 a year",
+   "source": "Money, Plotted calculation",
+   "narration": "And to keep this grounded: $200 a month is about $6.58 a day. That's not nothing, but for a lot of people it isn't impossible either."
+  },
+  {
+   "type": "line_chart",
+   "kicker": "The race",
+   "chapter": "The race",
+   "title": "Balance by age: early saver vs late saver",
+   "unit": "$",
+   "x_label": "Age",
+   "data": [
+    {
+     "calc": "fv_series",
+     "monthly": 200,
+     "rate": 0.07,
+     "start_age": 25,
+     "end_age": 65,
+     "stop_age": 35,
+     "name": "Early saver (stops at 35)"
+    },
+    {
+     "calc": "fv_series",
+     "monthly": 200,
+     "rate": 0.07,
+     "start_age": 35,
+     "end_age": 65,
+     "from_age": 25,
+     "name": "Late saver (35 to 65)",
+     "color_hex": "#4DA3FF"
+    }
+   ],
+   "annotations": [
+    {
+     "x": 35,
+     "text": "Early saver stops"
+    }
+   ],
+   "gap": {
+    "between": [
+     0,
+     1
+    ]
+   },
+   "source": "Money, Plotted calculation: $200/month, 7% real return",
+   "narration": "Here's the early saver in green. For ten years the line climbs slowly, and at 35 the deposits stop with about $34,000 in the account. Now the late saver starts, in blue, putting in $200 every single month for thirty years. Watch the gap. The late saver gets closer and closer, but never catches up. At 65, the early saver has about $260,000. The late saver has about $234,000."
+  },
+  {
+   "type": "big_number",
+   "kicker": "The result",
+   "value": 26527,
+   "unit": "$",
+   "label": "The early saver's lead at 65",
+   "sublabel": "after putting in $48,000 less",
+   "narration": "The early saver finishes about $26,500 ahead, after putting in $48,000 less. Money invested early simply has more years to grow, and time can matter as much as the amount."
+  },
+  {
+   "type": "title",
+   "kicker": "Part 2",
+   "chapter": "Why it happens",
+   "text": "So why does this happen?",
+   "highlight": [
+    "why"
+   ],
+   "subtitle": "Compounding: growth on top of growth",
+   "narration": "So why does this happen? It isn't magic. It's compounding: your money earns growth, and then that growth earns growth of its own."
+  },
+  {
+   "type": "bar_compare",
+   "kicker": "Start at 25, never stop",
+   "title": "Growth earned in each decade (you deposit $24,000 every decade)",
+   "unit": "$",
+   "highlight": 3,
+   "bars": [
+    {
+     "label": "Age 25 to 35",
+     "value": 10210
+    },
+    {
+     "label": "Age 35 to 45",
+     "value": 43297
+    },
+    {
+     "label": "Age 45 to 55",
+     "value": 108383
+    },
+    {
+     "label": "Age 55 to 65",
+     "value": 236418
+    }
+   ],
+   "source": "Money, Plotted calculation: $200/month, 7% real return",
+   "narration": "Look at someone who starts at 25 and never stops. Every decade, they deposit the same $24,000. But the growth is wildly different. In the first decade, growth adds about $10,000. In the second, about $43,000. In the third, about $108,000. And in the last decade alone, about $236,000, nearly ten times what they deposited in those ten years."
+  },
+  {
+   "type": "big_number",
+   "kicker": "The tipping point",
+   "value": 36,
+   "unit": "",
+   "label": "The age when one year of growth beats one year of deposits",
+   "sublabel": "for someone who started at 25 with $2,400 a year",
+   "narration": "There's a tipping point. Around age 36, after about eleven years, the growth on the balance in a single year becomes bigger than the $2,400 deposited that year. From then on, the money is doing more of the work than the saver is."
+  },
+  {
+   "type": "timeline",
+   "kicker": "Milestones",
+   "title": "Time to each $100,000 (start at 25, $200 a month)",
+   "events": [
+    {
+     "label": "Age 45",
+     "text": "First $100k: about 20 years"
+    },
+    {
+     "label": "Age 53",
+     "text": "Second $100k: about 8 years"
+    },
+    {
+     "label": "Age 58",
+     "text": "Third $100k: about 5 years"
+    },
+    {
+     "label": "Age 62",
+     "text": "Fourth $100k: about 4 years"
+    }
+   ],
+   "source": "Money, Plotted calculation: 7% real return",
+   "narration": "You can see the same thing in milestones. The first $100,000 takes about twenty years. The second takes about eight. The third, about five. And the fourth, about four. The effort stays the same, but the money speeds up."
+  },
+  {
+   "type": "donut",
+   "kicker": "The 40-year saver",
+   "chapter": "The 40-year saver",
+   "title": "Where the final balance comes from",
+   "center_label": "$494k",
+   "segments": [
+    {
+     "label": "Your deposits",
+     "value": 96000,
+     "color_hex": "#4DA3FF"
+    },
+    {
+     "label": "Investment growth",
+     "value": 398308,
+     "color_hex": "#2EE59D"
+    }
+   ],
+   "source": "Money, Plotted calculation",
+   "narration": "Over forty years, those $200 deposits add up to $96,000. At 7%, the balance at 65 is about $494,000. About four out of every five dollars in that account is growth, not money they put in."
+  },
+  {
+   "type": "big_number",
+   "kicker": "About inflation",
+   "value": 1612453,
+   "unit": "$",
+   "decimals": 1,
+   "label": "How $494k in today's money could look on a statement in 40 years",
+   "sublabel": "if inflation averages 3% a year",
+   "source": "Money, Plotted calculation: 3% inflation assumption",
+   "narration": "A quick word on inflation. We've been using today's dollars. If inflation averages 3% a year, that same balance could show up on a statement in forty years as roughly $1.6 million. It sounds bigger, but it would buy about what $494,000 buys today. That's why we plot real, after-inflation numbers."
+  },
+  {
+   "type": "line_chart",
+   "kicker": "The cost of waiting",
+   "chapter": "The cost of waiting",
+   "title": "Same $200 a month, three different starts",
+   "unit": "$",
+   "x_label": "Age",
+   "data": [
+    {
+     "calc": "fv_series",
+     "monthly": 200,
+     "rate": 0.07,
+     "start_age": 25,
+     "end_age": 65,
+     "name": "Start at 25"
+    },
+    {
+     "calc": "fv_series",
+     "monthly": 200,
+     "rate": 0.07,
+     "start_age": 35,
+     "end_age": 65,
+     "from_age": 25,
+     "name": "Start at 35",
+     "color_hex": "#4DA3FF"
+    },
+    {
+     "calc": "fv_series",
+     "monthly": 200,
+     "rate": 0.07,
+     "start_age": 45,
+     "end_age": 65,
+     "from_age": 25,
+     "name": "Start at 45",
+     "color_hex": "#A78BFA"
+    }
+   ],
+   "source": "Money, Plotted calculation: $200/month, 7% real return",
+   "narration": "Here's the cost of waiting, plotted. Start at 25, and you reach about $494,000. Start at 35, about $234,000. Start at 45, about $102,000. Each decade of delay cuts the final balance by more than half."
+  },
+  {
+   "type": "versus",
+   "kicker": "Catching up",
+   "title": "",
+   "left": {
+    "title": "Start at 25",
+    "value": 200,
+    "unit": "$",
+    "note": "per month for 40 years",
+    "color": "mint"
+   },
+   "right": {
+    "title": "Start at 35",
+    "value": 423,
+    "unit": "$",
+    "note": "per month for 30 years",
+    "color": "sky"
+   },
+   "verdict": "Both reach about $494,000 at 65",
+   "narration": "So what would the 35-year-old need to invest to end up level with someone who started at 25? About $423 a month. That's more than double the monthly amount, for ten fewer years of investing."
+  },
+  {
+   "type": "bar_compare",
+   "kicker": "The million-dollar question",
+   "chapter": "The million-dollar question",
+   "title": "Monthly investment needed to reach $1M by 65",
+   "unit": "$",
+   "highlight": 0,
+   "data": [
+    {
+     "calc": "monthly_needed",
+     "target": 1000000,
+     "rate": 0.07,
+     "years": 40,
+     "name": "Start at 25"
+    },
+    {
+     "calc": "monthly_needed",
+     "target": 1000000,
+     "rate": 0.07,
+     "years": 30,
+     "name": "Start at 35"
+    },
+    {
+     "calc": "monthly_needed",
+     "target": 1000000,
+     "rate": 0.07,
+     "years": 20,
+     "name": "Start at 45"
+    },
+    {
+     "calc": "monthly_needed",
+     "target": 1000000,
+     "rate": 0.07,
+     "years": 10,
+     "name": "Start at 55"
+    }
+   ],
+   "source": "Money, Plotted calculation: 7% real return, today's dollars",
+   "narration": "Now flip the question around. Say your goal is $1 million in today's money by 65. Start at 25, and you need about $405 a month. Start at 35, it's about $855. Start at 45, it's nearly $2,000. And at 55, it's almost $5,850 a month."
+  },
+  {
+   "type": "bar_compare",
+   "kicker": "Stress test",
+   "chapter": "Stress test",
+   "title": "Balance at 65 with $200/month, if returns are lower or higher",
+   "unit": "$",
+   "bars": [
+    {
+     "label": "Start 25, 5% return",
+     "value": 296505,
+     "color_hex": "#2EE59D"
+    },
+    {
+     "label": "Start 35, 5% return",
+     "value": 163075,
+     "color_hex": "#4DA3FF"
+    },
+    {
+     "label": "Start 25, 9% return",
+     "value": 843848,
+     "color_hex": "#2EE59D"
+    },
+    {
+     "label": "Start 35, 9% return",
+     "value": 340423,
+     "color_hex": "#4DA3FF"
+    }
+   ],
+   "source": "Money, Plotted calculation",
+   "narration": "What if 7% turns out to be too optimistic, or too pessimistic? At 5%, starting at 25 still gives you about 80% more than starting at 35. At 9%, it's about two and a half times as much. The exact numbers change, but the lesson doesn't. The earlier start wins in every scenario."
+  },
+  {
+   "type": "versus",
+   "kicker": "The silent leak",
+   "chapter": "The silent leak",
+   "left": {
+    "title": "No annual fee",
+    "value": 494308,
+    "unit": "$",
+    "note": "Start at 25, 7% return",
+    "color": "mint"
+   },
+   "right": {
+    "title": "1% annual fee",
+    "value": 381536,
+    "unit": "$",
+    "note": "Same saver, 6% after fees",
+    "color": "coral"
+   },
+   "verdict": "A 1% fee costs about $113,000, close to a quarter of the balance",
+   "narration": "One more thing quietly eats into compounding: fees. If our forty-year saver pays a 1% annual fee, their 7% becomes 6%. That single percent costs about $113,000 by age 65, close to a quarter of the final balance."
+  },
+  {
+   "type": "formula",
+   "kicker": "A shortcut",
+   "chapter": "Rule of 72",
+   "lines": [
+    "Years to double ≈ 72 ÷ yearly return",
+    "72 ÷ 7 ≈ 10.3 years"
+   ],
+   "result": "25 → 65 = about 4 doublings",
+   "narration": "Here's a shortcut you can do in your head. Divide 72 by your yearly return to estimate how long your money takes to double. At 7%, that's about ten years. So money invested at 25 can double roughly four times by 65."
+  },
+  {
+   "type": "bullets",
+   "kicker": "What to do",
+   "chapter": "What to do with this",
+   "title": "What this means for you",
+   "items": [
+    "Starting small now beats starting big later",
+    "Automate it so the start date never slips",
+    "Check your fees: 1% a year is not small",
+    "Late start? Time still helps, so start today"
+   ],
+   "narration": "So what do you do with this? First, starting small now usually beats starting big later, because even $50 a month buys you time. Second, automate it, so your start date doesn't keep slipping. Third, check your fees, because 1% a year is not small. And if you're 40 or 50, don't panic: you can't buy back the past, but the best day to start is still the earliest one you've got."
+  },
+  {
+   "type": "quote",
+   "kicker": "One last thing",
+   "text": "Compound interest is the eighth wonder of the world.",
+   "attribution": "Often credited to Einstein. There is no good evidence he said it (Quote Investigator)",
+   "narration": "You've probably seen this quote credited to Albert Einstein. There's no good evidence he ever said it. Researchers have traced versions of the line to newspaper ads from the 1910s and 1920s. But the math behind it is real, and you just watched it play out."
+  },
+  {
+   "type": "end_card",
+   "next_title": "Rent vs Buy: The Math Nobody Shows You",
+   "narration": "If you want to see how this same math changes the rent versus buy decision, that's the next video. And if you've got a money question you want us to run the numbers on, leave it in the comments. The best ones become episodes. This has been Money, Plotted. Not financial advice, just the math."
+  }
+ ]
+}

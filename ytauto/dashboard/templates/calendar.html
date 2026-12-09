@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Önümüzdeki 21 gün</h2>
+{% for s, kind, v in slots %}<div class="row"><div style="width:92px" class="mono small">{{ s.strftime('%a %d %b') }}<br><span class="muted">{{ s.strftime('%H:%M') }} UTC</span></div>
+<div class="grow">{% if v %}<a href="/videos/{{ v.id }}" class="t" style="display:block">{{ '🎞' if kind == 'long' else '📱' }} {{ v.title }}</a>
+<span class="pill {{ 'on' if v.status in ('ready','scheduled') else '' }}">{{ STATUS_TR.get(v.status, v.status) }}</span>{% else %}
+<span class="muted">{{ '🎞 Uzun' if kind == 'long' else '📱 Short' }} · boş (otomatik planlanacak)</span>{% endif %}</div></div>{% endfor %}</div>
+<div class="card"><h2>Geçmiş</h2>{% for v in past %}<a class="row" href="/videos/{{ v.id }}"><div class="mono small" style="width:92px">{{ v.slot_at[:10] }}</div><div class="grow t">{{ v.title }}</div><span class="pill">{{ STATUS_TR.get(v.status, v.status) }}</span></a>{% endfor %}</div>
+<p class="small muted">Yayın günleri ve saatleri Ayarlar'dan değiştirilebilir. Saatler ABD Doğu saatine göre planlanır (izleyici kitlesi).</p>
+{% endblock %}

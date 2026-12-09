@@ -1,0 +1,14 @@
+.env
+*.env
+!config/.env.example
+data/state.db*
+data/secrets.env
+data/videos/
+data/*.lock
+output/
+assets/models/*.onnx
+assets/models/*.bin
+.venv/
+__pycache__/
+*.pyc
+*.zip

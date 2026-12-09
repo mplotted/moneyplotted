@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="chips">{% for l, n in [('', 'Tümü'), ('error', 'Hatalar'), ('action', 'Bekleyen işlemler'), ('warn', 'Uyarılar'), ('info', 'Bilgi')] %}<a href="/logs?level={{ l }}" class="{{ 'act' if level == l else '' }}">{{ n }}</a>{% endfor %}</div>
+<div class="card"><h2>Olaylar</h2>{% for e in rows %}<details class="row" style="display:block"><summary style="color:var(--paper)">
+<span class="{{ 'err' if e.level == 'error' else 'amber' if e.level in ('warn','action') else 'muted' }}">{{ e.level }}</span> <span class="muted mono small">{{ e.ts|short }}</span> <b class="small">{{ e.module }}</b> {{ e.message[:200] }}</summary>
+{% if e.data and e.data != '{}' %}<pre>{{ e.data[:4000] }}</pre>{% endif %}</details>{% endfor %}</div>
+<div class="card"><h2>İşler</h2><table><tr><th>Video</th><th>Aşama</th><th>Durum</th><th>Zaman</th></tr>{% for j in jobs %}<tr><td class="small">{{ (j.video_id or '')[:28] }}</td><td>{{ j.stage }}</td><td class="{{ 'err' if j.status == 'fail' else '' }}">{{ j.status }}</td><td class="mono small">{{ j.started_at|short }}</td></tr>{% endfor %}</table></div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>{{ v.kind == 'long' and 'Uzun video' or 'Short' }} · <span class="pill">{{ STATUS_TR.get(v.status, v.status) }}</span></h2>
+<b>{{ v.meta.title or v.title }}</b>
+<p class="small muted mono">{{ v.id }}<br>Slot: {{ v.slot_at|short }} UTC{% if v.youtube_id %} · <a href="https://youtu.be/{{ v.youtube_id }}" target="_blank">YouTube: {{ v.youtube_id }}</a>{% endif %}
+· Maliyet: {{ v.cost_usd|money }}</p>
+{% set vf = 'final.mp4' if v.kind == 'long' else 'short.mp4' %}
+{% if vf in files %}<video src="/media/{{ v.id }}/{{ vf }}" controls preload="metadata" playsinline {% if v.kind == 'short' %}style="max-width:320px;display:block;margin:auto"{% endif %}></video>{% endif %}
+{% if v.error %}<p class="err small">{{ v.error }}</p>{% endif %}
+<div class="btns" style="margin-top:10px"><form method="post" action="/videos/{{ v.id }}/action" class="btns"><input type="hidden" name="csrf" value="{{ csrf }}">
+{% if v.status in ('planned','scripted','rendered','qc_failed','failed') %}<button class="p" name="action" value="produce">🎬 Şimdi üret / devam et</button>{% endif %}
+{% if v.status in ('ready','qc_failed','failed','planned','scripted') %}<button name="action" value="rescript">✍ Senaryoyu baştan yaz</button>{% endif %}
+{% if v.status == 'ready' %}<button class="a" name="action" value="upload">⬆ Şimdi yükle</button>{% endif %}
+<button name="action" value="reslot">📅 Sonraki boş slota taşı</button></form></div></div>
+
+{% if v.qc %}<div class="card"><h2>Kalite kontrol: {% if v.qc.passed %}<span class="ok">GEÇTİ</span>{% else %}<span class="err">KALDI</span>{% endif %}</h2>
+{% for e in v.qc.errors %}<div class="err small">✖ {{ e }}</div>{% endfor %}{% for w in v.qc.warnings %}<div class="amber small">⚠ {{ w }}</div>{% endfor %}
+<p class="small muted mono">{{ v.qc.metrics }}</p>
+{% if not v.qc.passed %}<form method="post" action="/videos/{{ v.id }}/action" data-confirm="QC hatalarını gözden geçirdiniz mi? Video 'hazır' olacak."><input type="hidden" name="csrf" value="{{ csrf }}">
+<label class="chk"><input type="checkbox" name="confirm" value="yes"> Hataları inceledim, yine de yayına hazır</label><button class="a" name="action" value="approve_qc">QC'yi onayla</button></form>{% endif %}</div>{% endif %}
+
+{% if v.meta.title %}<div class="card"><h2>Başlık, açıklama, kapak</h2>
+<form method="post" action="/videos/{{ v.id }}/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="action" value="meta">
+<label>Başlık ({{ (v.meta.title or '')|length }}/100)</label><input name="title" value="{{ v.meta.title }}" maxlength="100">
+{% if v.meta.title_options %}<details><summary>Diğer başlık seçenekleri</summary>{% for t in v.meta.title_options %}<div class="small">• {{ t }}</div>{% endfor %}</details>{% endif %}
+{% if v.meta.thumbnails %}<label>Kapak (YouTube'da Test & Compare ile A/B testi önerilir)</label><div class="thumbs">
+{% for t in v.meta.thumbnails %}<label><input type="radio" name="thumb" value="{{ loop.index0 }}" {{ 'checked' if loop.index0 == v.meta.get('thumbnail_choice', 0) else '' }}><img src="/media/{{ v.id }}/{{ t.split('/')[-1] }}"></label>{% endfor %}</div>{% endif %}
+<label>Açıklama</label><textarea name="description" rows="10">{{ v.meta.description }}</textarea>
+<p class="small muted">Sabitlenecek yorum: {{ v.meta.pinned_comment }}</p>
+<button class="p">Kaydet{% if v.youtube_id %} ve YouTube'a uygula{% endif %}</button></form></div>{% endif %}
+
+{% if m %}<div class="card"><h2>Performans</h2><div class="kpis">
+<div class="kpi"><div class="v">{{ m.views or 0 }}</div><div class="l">İzlenme</div></div>
+<div class="kpi"><div class="v">{{ '%.0f'|format((m.minutes or 0) / 60) }}</div><div class="l">İzlenme saati</div></div>
+<div class="kpi"><div class="v">{{ '%.0f'|format(m.avg_view_pct or 0) }}%</div><div class="l">Ort. izlenme oranı</div></div>
+<div class="kpi"><div class="v">{{ '%.1f'|format(m.ctr or 0) }}%</div><div class="l">CTR</div></div></div></div>{% endif %}
+
+{% if script %}<div class="card"><h2>Senaryo ({{ script.scenes|length }} sahne)</h2>
+{% for s in script.scenes %}<details><summary>{{ loop.index }}. {{ s.type }}{% if s.chapter %} · {{ s.chapter }}{% endif %}</summary><p class="small">{{ s.narration }}</p>{% if s.source %}<p class="small muted">Kaynak: {{ s.source }}</p>{% endif %}</details>{% endfor %}
+{% if script.sources %}<p class="small muted">Kaynaklar: {% for s in script.sources %}[{{ s.id }}] {{ s.name }} {% endfor %}</p>{% endif %}
+{% if script._factcheck and script._factcheck['items'] %}<details><summary>Doğruluk kontrolü ({{ script._factcheck['items']|length }} iddia)</summary>
+{% for i in script._factcheck['items'] %}<div class="small"><span class="{{ 'ok' if i.status == 'verified' else 'err' if i.status == 'wrong' else 'amber' }}">{{ i.status }}</span> {{ i.claim }}</div>{% endfor %}</details>{% endif %}</div>{% endif %}
+
+<div class="card"><h2>İş geçmişi ve maliyet</h2><table><tr><th>Aşama</th><th>Durum</th><th>Başlangıç</th><th>Hata</th></tr>
+{% for j in jobs %}<tr><td>{{ j.stage }}</td><td>{{ j.status }}</td><td class="mono">{{ j.started_at|short }}</td><td class="small err">{{ j.error[:120] }}</td></tr>{% endfor %}</table>
+<table style="margin-top:8px">{% for c in costs_rows %}<tr><td>{{ c.provider }}</td><td>{{ c.item }}</td><td>{{ c.usd|money }}</td></tr>{% endfor %}</table></div>
+
+{% if v.status not in ('cancelled',) %}<div class="card"><h2>Tehlikeli bölge</h2>
+<form method="post" action="/videos/{{ v.id }}/action" data-confirm="Bu video iptal edilsin mi? YouTube'daysa ÖZEL yapılır, silinmez."><input type="hidden" name="csrf" value="{{ csrf }}">
+<label class="chk"><input type="checkbox" name="confirm" value="yes"> Eminim</label><button class="d" name="action" value="cancel">İptal et (silmez)</button></form></div>{% endif %}
+{% endblock %}

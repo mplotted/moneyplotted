@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<div class="chips">{% for k, n in [('long', 'Uzun'), ('short', 'Short')] %}<a href="/ideas?kind={{ k }}&status={{ status }}" class="{{ 'act' if kind == k else '' }}">{{ n }}</a>{% endfor %}
+{% for s, n in [('new', 'Havuz'), ('planned', 'Planlandı'), ('rejected', 'Reddedildi')] %}<a href="/ideas?kind={{ kind }}&status={{ s }}" class="{{ 'act' if status == s else '' }}">{{ n }}</a>{% endfor %}</div>
+<div class="card"><h2>Fikir ekle</h2><form method="post" action="/ideas/action"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kind" value="{{ kind }}">
+<input name="title" placeholder="Örn: What a $25/hour job really pays after rent in 20 US cities" maxlength="120">
+<div class="grid2"><select name="pillar">{% for p in pillars %}<option value="{{ p.key }}">{{ p.name }}</option>{% endfor %}</select>
+<button class="p" name="action" value="add">Ekle (öncelikli)</button></div></form>
+<form method="post" action="/ideas/action" style="margin-top:10px" class="grid2"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kind" value="{{ kind }}">
+<input name="n" type="number" value="15" min="5" max="30"><button name="action" value="generate">🤖 Yapay zekâ ile üret (~$0,35)</button></form></div>
+<div class="card"><h2>{{ rows|length }} fikir</h2>{% for r in rows %}<div class="row"><div class="mono small" style="width:40px">{{ '%.0f'|format(r.priority) }}</div>
+<div class="grow"><div>{{ r.title }}</div><div class="small muted">{{ r.pillar }} · {{ r.source }} · arama {{ r.search_score }} · viral {{ r.viral_score }}{% if not r.evergreen %} · güncel{% endif %}</div>
+{% if r.rationale %}<div class="small muted">{{ r.rationale[:160] }}</div>{% endif %}</div>
+<form method="post" action="/ideas/action" class="btns"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="idea_id" value="{{ r.id }}"><input type="hidden" name="kind" value="{{ kind }}">
+{% if status == 'new' %}<button name="action" value="boost" title="Öne al">⬆</button><button name="action" value="reject" title="Reddet">✕</button>{% else %}<button name="action" value="restore">Geri al</button>{% endif %}</form></div>{% endfor %}</div>
+<p class="small muted">Puanlar yapay zekânın tahminidir, ölçülmüş arama verisi değildir. Kanal verisi geldikçe sütun ağırlıkları gerçek performansa göre güncellenir.</p>
+{% endblock %}

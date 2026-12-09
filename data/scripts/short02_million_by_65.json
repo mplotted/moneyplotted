@@ -1,0 +1,115 @@
+{
+  "kind": "short",
+  "pillar": "math_of",
+  "sources": [
+    {
+      "id": "S1",
+      "name": "Aswath Damodaran, NYU Stern: Historical Returns on Stocks, Bonds and Bills (1928-2025)",
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html"
+    },
+    {
+      "id": "S2",
+      "name": "Motley Fool Research: S&P 500 annual returns, Shiller data (6.64% real geometric, 1928-2025)",
+      "url": "https://www.fool.com/research/sp-500-annual-returns/"
+    },
+    {
+      "id": "S4",
+      "name": "Monthly amounts calculated by Money, Plotted: $1,000,000 in today's dollars at 65, end-of-month deposits, 7% effective annual real return, applied monthly (monthly rate = 1.07^(1/12) - 1)",
+      "url": ""
+    }
+  ],
+  "claims": [
+    {
+      "claim": "US stocks returned roughly 6.5-7% a year after inflation since 1928 (geometric)",
+      "source_id": "S1",
+      "verified": true
+    },
+    {
+      "claim": "All dollar figures are computed by code from stated assumptions",
+      "source_id": "S4",
+      "verified": true
+    }
+  ],
+  "tags": [
+    "compound interest",
+    "investing",
+    "personal finance",
+    "shorts"
+  ],
+  "description_intro": "Monthly investment needed to reach $1 million in today's dollars by 65, by starting age. Assumes 7% a year after inflation.",
+  "pinned_comment": "",
+  "thumbnail_variants": [],
+  "end_screen_next": "",
+  "id": "short02-million-by-65",
+  "headline": "What it takes to have $1 million at 65",
+  "chosen_title": "What it takes to have $1 million at 65",
+  "title_options": [
+    "What it takes to have $1 million at 65"
+  ],
+  "hashtags": [
+    "#Millionaire",
+    "#Investing"
+  ],
+  "scenes": [
+    {
+      "type": "big_number",
+      "kicker": "Start at 25",
+      "value": 405,
+      "unit": "$",
+      "label": "a month to reach $1 million by 65",
+      "sublabel": "in today's dollars, 7% a year after inflation",
+      "source": "Money, Plotted calculation",
+      "narration": "Want $1 million in today's money by 65? Start at 25, and it takes about $405 a month."
+    },
+    {
+      "type": "bar_compare",
+      "kicker": "Every decade you wait",
+      "title": "Monthly amount needed for $1M by 65",
+      "unit": "$",
+      "highlight": 0,
+      "data": [
+        {
+          "calc": "monthly_needed",
+          "target": 1000000,
+          "rate": 0.07,
+          "years": 40,
+          "name": "Start at 25"
+        },
+        {
+          "calc": "monthly_needed",
+          "target": 1000000,
+          "rate": 0.07,
+          "years": 30,
+          "name": "Start at 35"
+        },
+        {
+          "calc": "monthly_needed",
+          "target": 1000000,
+          "rate": 0.07,
+          "years": 20,
+          "name": "Start at 45"
+        },
+        {
+          "calc": "monthly_needed",
+          "target": 1000000,
+          "rate": 0.07,
+          "years": 10,
+          "name": "Start at 55"
+        }
+      ],
+      "source": "Money, Plotted calculation: 7% real return",
+      "narration": "Start at 35, and it's about $855. At 45, nearly $2,000. At 55, almost $5,850 a month. Each decade you wait more than doubles the monthly amount."
+    },
+    {
+      "type": "big_number",
+      "kicker": "The takeaway",
+      "value": 14,
+      "unit": "x",
+      "decimals": 0,
+      "label": "more per month starting at 55 than at 25",
+      "sublabel": "$5,846 vs $405",
+      "source": "Money, Plotted calculation",
+      "narration": "Starting at 55 means investing about fourteen times more each month. Not advice, just math. Full breakdown on the channel."
+    }
+  ]
+}

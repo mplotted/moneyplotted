@@ -1,0 +1,18 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1220"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/static/icon.png"><link rel="apple-touch-icon" href="/static/icon.png">
+<link rel="manifest" href="/static/manifest.json">
+<title>{% block title %}Money, Plotted{% endblock %} · Panel</title>
+<link rel="stylesheet" href="/static/app.css"></head><body>
+<header><div class="top"><img src="/static/icon.png" alt=""><b>Money, Plotted</b><span class="sp"></span>
+{% if bg %}<span class="pill info">⏳ {{ bg }}</span>{% endif %}
+{% if actions %}<a href="/logs?level=action" class="pill warn">{{ actions }} işlem bekliyor</a>{% endif %}
+<span class="pill {{ 'on' if enabled else 'off' }}">{{ 'Otomasyon açık' if enabled else 'Durduruldu' }}</span></div>
+<nav>{% for href, name, key in [('/', 'Genel', 'home'), ('/videos', 'Videolar', 'videos'), ('/calendar', 'Takvim', 'calendar'),
+ ('/ideas', 'Fikirler', 'ideas'), ('/analytics', 'Analiz', 'analytics'), ('/research', 'Rakipler & Trend', 'research'),
+ ('/community', 'Yorumlar', 'community'), ('/money', 'Gelir & Maliyet', 'money'), ('/logs', 'Kayıtlar', 'logs'), ('/settings', 'Ayarlar', 'settings')] %}
+<a href="{{ href }}" class="{{ 'act' if active == key else '' }}">{{ name }}</a>{% endfor %}</nav></header>
+<main>{% if msg %}<div class="msg">{{ msg }}</div>{% endif %}{% block body %}{% endblock %}</main>
+<script>document.querySelectorAll('form[data-confirm]').forEach(f=>f.addEventListener('submit',e=>{if(!confirm(f.dataset.confirm))e.preventDefault()}));</script>
+</body></html>

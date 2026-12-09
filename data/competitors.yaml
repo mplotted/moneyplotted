@@ -1,0 +1,25 @@
+# Competitor watch list. `handle` values are best guesses and are verified by the API on first refresh:
+# if the channel found by handle does not match `name`, the system falls back to a search and stores the real id.
+# Add or remove channels freely (also possible from the dashboard).
+competitors:
+  - {name: "Economics Explained",       handle: "@EconomicsExplained"}
+  - {name: "How Money Works",           handle: "@HowMoneyWorks"}
+  - {name: "Humphrey Yang",             handle: "@humphrey"}
+  - {name: "Two Cents",                 handle: "@TwoCentsPBS"}
+  - {name: "The Plain Bagel",           handle: "@ThePlainBagel"}
+  - {name: "Ben Felix",                 handle: "@BenFelixCSI"}
+  - {name: "Patrick Boyle",             handle: "@PBoyle"}
+  - {name: "Wall Street Millennial",    handle: "@WallStreetMillennial"}
+  - {name: "Money & Macro",             handle: "@MoneyMacro"}
+  - {name: "Logically Answered",        handle: "@LogicallyAnswered"}
+  - {name: "The Swedish Investor",      handle: "@TheSwedishInvestor"}
+  - {name: "PolyMatter",                handle: "@PolyMatter"}
+  - {name: "Wendover Productions",      handle: "@Wendoverproductions"}
+  - {name: "The Financial Diet",        handle: "@TheFinancialDiet"}
+  - {name: "Graham Stephan",            handle: "@GrahamStephan"}
+  - {name: "Yahoo Finance",             handle: "@YahooFinance"}
+  - {name: "MappedOutMoney",            handle: "@MappedOutMoney"}
+  - {name: "Warren Buffett Wisdom",     handle: ""}
+  - {name: "Casual Finance",            handle: ""}
+  - {name: "Statistics and Data",       handle: "@StatisticsandData"}
+  - {name: "Common Sense Investing",    handle: "@CommonSenseInvesting"}

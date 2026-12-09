@@ -1,0 +1,79 @@
+# "No server" mode: runs the automation every 2 hours on GitHub's machines.
+# - Keep this repository PRIVATE. Private repos get 2,000 free Actions minutes/month; this uses ~900-1,200.
+# - Add every key from config/.env.example as Settings > Secrets and variables > Actions > Repository secrets.
+# - State (state.db) lives on the `state` branch; work-in-progress videos are kept in the Actions cache.
+# - No web dashboard in this mode: use Telegram commands (/status /queue /pause /resume ...).
+#   For the full phone dashboard use the VPS mode (README step 6A).
+name: automation-cycle
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch: {}
+concurrency:
+  group: automation
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      YTAUTO_DATA_DIR: ${{ github.workspace }}/state
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      YT_API_KEY: ${{ secrets.YT_API_KEY }}
+      FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore state branch
+        run: |
+          mkdir -p state
+          if git ls-remote --exit-code origin state >/dev/null 2>&1; then
+            git fetch --depth 1 origin state
+            git --work-tree=state checkout origin/state -- . 2>/dev/null || true
+            git reset -q
+          fi
+      - uses: actions/cache/restore@v4
+        with:
+          path: state/videos
+          key: videos-${{ github.run_id }}
+          restore-keys: videos-
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1 >/dev/null
+          pip install -q -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: assets/models
+          key: kokoro-v1.0
+      - name: Run one cycle
+        run: |
+          python -c "from ytauto.production.tts import ensure_models; ensure_models()"
+          python -m ytauto.cli init >/dev/null
+          python -m ytauto.cli cycle
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: state/videos
+          key: videos-${{ github.run_id }}
+      - name: Save state branch
+        if: always()
+        run: |
+          cd state
+          python - <<'PY'
+          import sqlite3; c = sqlite3.connect("state.db"); c.execute("PRAGMA wal_checkpoint(TRUNCATE)"); c.close()
+          PY
+          git init -q && git checkout -q -b state
+          git config user.name "automation" && git config user.email "automation@users.noreply.github.com"
+          printf 'videos/\n*.lock\nsecrets.env\n*-wal\n*-shm\n' > .gitignore
+          git add -A && git commit -qm "state $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state

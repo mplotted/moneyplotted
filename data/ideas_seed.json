@@ -1,0 +1,1822 @@
+[
+ {
+  "title": "Paying Off Your Mortgage Early vs Investing: The Math",
+  "topic": "Paying Off Your Mortgage Early vs Investing: The Math",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Same extra $500/month, two paths, three rate scenarios",
+  "keywords": [
+   "pay off mortgage early",
+   "invest or pay off mortgage"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 80,
+  "viral_score": 62,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: amortization calc; FRED MORTGAGE30US. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Why a 401(k) Match Beats Almost Any Investment Return",
+  "topic": "Why a 401(k) Match Beats Almost Any Investment Return",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Match = instant 50-100% return; lifetime value of skipping it",
+  "keywords": [
+   "401k match",
+   "employer match"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 74,
+  "viral_score": 58,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calculator; BLS NCS benefits data. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Paying the Minimum on $5,000 at 24% APR: How Long It Takes",
+  "topic": "Paying the Minimum on $5,000 at 24% APR: How Long It Takes",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Month-by-month payoff chart, total interest, fixed-payment alternative",
+  "keywords": [
+   "credit card minimum payment",
+   "credit card interest"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 78,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: amortization calc; Fed G.19 APR. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Can a Median Salary Make You a Millionaire? The Math",
+  "topic": "Can a Median Salary Make You a Millionaire? The Math",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Median earnings x savings rates x returns, years to $1M",
+  "keywords": [
+   "millionaire median income",
+   "how to become a millionaire"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 76,
+  "viral_score": 74,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS median weekly earnings; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The 4% Rule Explained With a Century of Market Data",
+  "topic": "The 4% Rule Explained With a Century of Market Data",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Trinity-style success rates, what 4% means in dollars",
+  "keywords": [
+   "4% rule",
+   "safe withdrawal rate"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 79,
+  "viral_score": 60,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Shiller data; Trinity study. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Student Loans: Standard vs Income-Driven Repayment, Plotted",
+  "topic": "Student Loans: Standard vs Income-Driven Repayment, Plotted",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Total paid under each plan for 3 salary paths",
+  "keywords": [
+   "student loan repayment plans",
+   "IDR vs standard"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 72,
+  "viral_score": 55,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: studentaid.gov rules; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "48 vs 72 vs 84-Month Car Loans: What You Really Pay",
+  "topic": "48 vs 72 vs 84-Month Car Loans: What You Really Pay",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Same car, three terms: interest, negative equity timeline",
+  "keywords": [
+   "72 month car loan",
+   "car loan term"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 75,
+  "viral_score": 66,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calc; Fed consumer credit G.19. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "What a Raise Is Really Worth After Lifestyle Creep",
+  "topic": "What a Raise Is Really Worth After Lifestyle Creep",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Raise -> taxes -> spending drift -> retirement impact",
+  "keywords": [
+   "lifestyle creep",
+   "raise"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 60,
+  "viral_score": 64,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calc; IRS brackets. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Lump Sum vs Dollar-Cost Averaging: What the Data Says",
+  "topic": "Lump Sum vs Dollar-Cost Averaging: What the Data Says",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Rolling-period comparison since 1926",
+  "keywords": [
+   "lump sum vs dca",
+   "dollar cost averaging"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 72,
+  "viral_score": 55,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Shiller S&P data; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "How Big Should Your Emergency Fund Be? The Math",
+  "topic": "How Big Should Your Emergency Fund Be? The Math",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Job-loss duration data vs 3/6/12 months of expenses",
+  "keywords": [
+   "emergency fund",
+   "how much emergency fund"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 70,
+  "viral_score": 50,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS unemployment duration; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Index Funds vs Stock Pickers Over 20 Years",
+  "topic": "Index Funds vs Stock Pickers Over 20 Years",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Share of active funds beating the index by horizon",
+  "keywords": [
+   "index funds vs active",
+   "SPIVA"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 74,
+  "viral_score": 66,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: S&P SPIVA scorecard. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Debt Avalanche vs Snowball: Which Pays Off Faster?",
+  "topic": "Debt Avalanche vs Snowball: Which Pays Off Faster?",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Same 4 debts, both methods, months and interest",
+  "keywords": [
+   "debt snowball vs avalanche"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 73,
+  "viral_score": 55,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "How Compound Interest Works Against You on Debt",
+  "topic": "How Compound Interest Works Against You on Debt",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Mirror image of ep001: compounding on balances",
+  "keywords": [
+   "compound interest debt"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 66,
+  "viral_score": 60,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calc; Fed G.19. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The Math of Saving 10%, 15% or 20% of Your Income",
+  "topic": "The Math of Saving 10%, 15% or 20% of Your Income",
+  "pillar": "math_of",
+  "kind": "long",
+  "angle": "Savings rate -> years to retirement",
+  "keywords": [
+   "savings rate",
+   "how much should I save"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 68,
+  "viral_score": 58,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Rent vs Buy: The Math Nobody Shows You",
+  "topic": "Rent vs Buy: The Math Nobody Shows You",
+  "pillar": "priced_out",
+  "kind": "long",
+  "angle": "Full cost of owning vs renting + investing the difference",
+  "keywords": [
+   "rent vs buy",
+   "is renting a waste of money"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 88,
+  "viral_score": 76,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: FRED rents, prices, mortgage rates; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "How Many Years of Salary a House Costs: 1985 vs Today",
+  "topic": "How Many Years of Salary a House Costs: 1985 vs Today",
+  "pillar": "priced_out",
+  "kind": "long",
+  "angle": "Price-to-income ratio over time, by region",
+  "keywords": [
+   "house price to income ratio",
+   "housing affordability"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 80,
+  "viral_score": 82,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: FRED MSPUS; Census median household income. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Why Starter Homes Disappeared: The Data",
+  "topic": "Why Starter Homes Disappeared: The Data",
+  "pillar": "priced_out",
+  "kind": "long",
+  "angle": "New home size, lot size, land costs, zoning",
+  "keywords": [
+   "starter homes",
+   "small houses"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 74,
+  "viral_score": 78,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Census Characteristics of New Housing. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The Real Cost of Owning a Home Beyond the Mortgage",
+  "topic": "The Real Cost of Owning a Home Beyond the Mortgage",
+  "pillar": "priced_out",
+  "kind": "long",
+  "angle": "Taxes, insurance, maintenance, HOA, opportunity cost",
+  "keywords": [
+   "hidden costs of homeownership"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 76,
+  "viral_score": 64,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Census AHS; insurance data. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The Income You Need to Buy a Median-Priced Home",
+  "topic": "The Income You Need to Buy a Median-Priced Home",
+  "pillar": "priced_out",
+  "kind": "long",
+  "angle": "Required income vs median income over time",
+  "keywords": [
+   "income needed to buy a house"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 82,
+  "viral_score": 76,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: FRED MSPUS, MORTGAGE30US; Census income. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Why Rent Keeps Rising: Supply, Demand and the Data",
+  "topic": "Why Rent Keeps Rising: Supply, Demand and the Data",
+  "pillar": "priced_out",
+  "kind": "long",
+  "angle": "Household formation vs completions vs rents",
+  "keywords": [
+   "why is rent so high"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 78,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: FRED CUSR0000SEHA; Census completions. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Why First-Time Home Buyers Keep Getting Older",
+  "topic": "Why First-Time Home Buyers Keep Getting Older",
+  "pillar": "priced_out",
+  "kind": "long",
+  "angle": "Buyer age trend and the down-payment gap",
+  "keywords": [
+   "first time home buyer age"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 70,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: NAR Profile of Home Buyers and Sellers. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Mortgage Rates Since 1971: Why 3% Was the Exception",
+  "topic": "Mortgage Rates Since 1971: Why 3% Was the Exception",
+  "pillar": "priced_out",
+  "kind": "long",
+  "angle": "Long history of 30-year rates and payments on the same house",
+  "keywords": [
+   "mortgage rates history"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 77,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: FRED MORTGAGE30US. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "How Much House Can You Afford? The 28/36 Rule, Plotted",
+  "topic": "How Much House Can You Afford? The 28/36 Rule, Plotted",
+  "pillar": "priced_out",
+  "kind": "long",
+  "angle": "Rule applied to 5 incomes at today's rates",
+  "keywords": [
+   "how much house can I afford",
+   "28/36 rule"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 80,
+  "viral_score": 55,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "College Costs vs Wages Since 1980",
+  "topic": "College Costs vs Wages Since 1980",
+  "pillar": "priced_out",
+  "kind": "long",
+  "angle": "Tuition growth vs wage growth vs CPI",
+  "keywords": [
+   "college tuition increase"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 72,
+  "viral_score": 74,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: NCES Digest; BLS CPI. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Childcare vs Rent: What Families Actually Pay",
+  "topic": "Childcare vs Rent: What Families Actually Pay",
+  "pillar": "priced_out",
+  "kind": "long",
+  "angle": "Childcare cost share of income by state",
+  "keywords": [
+   "childcare cost"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 66,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: DOL National Database of Childcare Prices. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Why Groceries Feel So Expensive: Food Prices vs Wages",
+  "topic": "Why Groceries Feel So Expensive: Food Prices vs Wages",
+  "pillar": "priced_out",
+  "kind": "long",
+  "angle": "Food-at-home CPI vs wages since 2019",
+  "keywords": [
+   "grocery prices",
+   "food inflation"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 74,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS CPI food at home; wages. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "What the Median American Earns (And Why the Average Misleads)",
+  "topic": "What the Median American Earns (And Why the Average Misleads)",
+  "pillar": "paycheck",
+  "kind": "long",
+  "angle": "Median vs mean, distribution chart, by age",
+  "keywords": [
+   "average salary us",
+   "median income"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 80,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS; Census CPS. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "How Much You Need to Earn to Be in the Top 10%",
+  "topic": "How Much You Need to Earn to Be in the Top 10%",
+  "pillar": "paycheck",
+  "kind": "long",
+  "angle": "Income percentiles for individuals and households",
+  "keywords": [
+   "top 10 percent income"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 82,
+  "viral_score": 76,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Census CPS ASEC; IRS SOI. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Salary by College Major: Starting vs Mid-Career Pay",
+  "topic": "Salary by College Major: Starting vs Mid-Career Pay",
+  "pillar": "paycheck",
+  "kind": "long",
+  "angle": "Early vs mid-career earnings, underemployment rate",
+  "keywords": [
+   "highest paying majors"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 80,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: NY Fed labor market for recent grads. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Do Trade Jobs Pay More Than College Jobs? The Data",
+  "topic": "Do Trade Jobs Pay More Than College Jobs? The Data",
+  "pillar": "paycheck",
+  "kind": "long",
+  "angle": "Median pay, training cost, lifetime earnings",
+  "keywords": [
+   "trade school vs college"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 78,
+  "viral_score": 76,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS OES; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Where a $75,000 Salary Goes Furthest in the US",
+  "topic": "Where a $75,000 Salary Goes Furthest in the US",
+  "pillar": "paycheck",
+  "kind": "long",
+  "angle": "Regional price parities adjust the same salary",
+  "keywords": [
+   "cost of living by state"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 76,
+  "viral_score": 74,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BEA Regional Price Parities. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The Gender Pay Gap: What the Data Actually Shows",
+  "topic": "The Gender Pay Gap: What the Data Actually Shows",
+  "pillar": "paycheck",
+  "kind": "long",
+  "angle": "Raw vs adjusted gap, by age, careful sourcing",
+  "keywords": [
+   "gender pay gap"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 70,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS; Census. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Wages After Inflation Since 1979: Who Got Ahead?",
+  "topic": "Wages After Inflation Since 1979: Who Got Ahead?",
+  "pillar": "paycheck",
+  "kind": "long",
+  "angle": "Real wage growth by percentile",
+  "keywords": [
+   "real wages"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 72,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: EPI State of Working America; BLS. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Job Switchers vs Job Stayers: Who Gets Bigger Raises?",
+  "topic": "Job Switchers vs Job Stayers: Who Gets Bigger Raises?",
+  "pillar": "paycheck",
+  "kind": "long",
+  "angle": "Wage growth tracker by switcher status",
+  "keywords": [
+   "should I switch jobs for a raise"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 70,
+  "viral_score": 64,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Atlanta Fed Wage Growth Tracker. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "What a $100,000 Salary Takes Home in 10 States",
+  "topic": "What a $100,000 Salary Takes Home in 10 States",
+  "pillar": "paycheck",
+  "kind": "long",
+  "angle": "Federal + state + FICA, side by side",
+  "keywords": [
+   "100k salary after tax"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 80,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: IRS brackets; state tax tables. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Your Paycheck Explained: Where Every Dollar Goes",
+  "topic": "Your Paycheck Explained: Where Every Dollar Goes",
+  "pillar": "paycheck",
+  "kind": "long",
+  "angle": "Gross to net waterfall chart",
+  "keywords": [
+   "paycheck deductions explained"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 68,
+  "viral_score": 60,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: IRS; SSA. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "What Teachers, Nurses and Engineers Really Earn",
+  "topic": "What Teachers, Nurses and Engineers Really Earn",
+  "pillar": "paycheck",
+  "kind": "long",
+  "angle": "Median pay and range by occupation",
+  "keywords": [
+   "teacher salary",
+   "nurse salary"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 74,
+  "viral_score": 66,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS OES. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "How Many Hours at Minimum Wage to Afford Rent",
+  "topic": "How Many Hours at Minimum Wage to Afford Rent",
+  "pillar": "paycheck",
+  "kind": "long",
+  "angle": "Housing wage vs minimum wage by state",
+  "keywords": [
+   "minimum wage rent"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 72,
+  "viral_score": 78,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: NLIHC Out of Reach; DOL. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The True Cost of Owning a Car for 10 Years",
+  "topic": "The True Cost of Owning a Car for 10 Years",
+  "pillar": "true_cost",
+  "kind": "long",
+  "angle": "Depreciation, fuel, insurance, repairs, financing",
+  "keywords": [
+   "cost of owning a car"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 78,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: AAA Your Driving Costs; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "New vs Used Car: Total Cost Over 10 Years",
+  "topic": "New vs Used Car: Total Cost Over 10 Years",
+  "pillar": "true_cost",
+  "kind": "long",
+  "angle": "Two purchase paths with the same budget",
+  "keywords": [
+   "new vs used car"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 80,
+  "viral_score": 66,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: AAA; Edmunds depreciation; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The True Cost of Raising a Child to 18",
+  "topic": "The True Cost of Raising a Child to 18",
+  "pillar": "true_cost",
+  "kind": "long",
+  "angle": "USDA estimate updated for inflation, by category",
+  "keywords": [
+   "cost of raising a child"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 78,
+  "viral_score": 74,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: USDA Expenditures on Children; CPI. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The True Cost of a Dog Over Its Lifetime",
+  "topic": "The True Cost of a Dog Over Its Lifetime",
+  "pillar": "true_cost",
+  "kind": "long",
+  "angle": "First year vs annual costs, by size",
+  "keywords": [
+   "cost of owning a dog"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 70,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: ASPCA; APPA survey. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The Honest Math on Daily Coffee and Retirement",
+  "topic": "The Honest Math on Daily Coffee and Retirement",
+  "pillar": "true_cost",
+  "kind": "long",
+  "angle": "The latte-factor argument checked fairly",
+  "keywords": [
+   "latte factor",
+   "coffee retirement"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 70,
+  "viral_score": 76,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calc; BLS CPI. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "What the Average Household Spends on Subscriptions",
+  "topic": "What the Average Household Spends on Subscriptions",
+  "pillar": "true_cost",
+  "kind": "long",
+  "angle": "Category spending trend, honest ranges",
+  "keywords": [
+   "subscription spending"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 66,
+  "viral_score": 64,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS Consumer Expenditure Survey. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "A Wedding vs a Down Payment: The Opportunity Cost",
+  "topic": "A Wedding vs a Down Payment: The Opportunity Cost",
+  "pillar": "true_cost",
+  "kind": "long",
+  "angle": "Average wedding cost invested vs used for a down payment",
+  "keywords": [
+   "wedding cost"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 62,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: The Knot survey; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The True Cost of Commuting: Time and Money",
+  "topic": "The True Cost of Commuting: Time and Money",
+  "pillar": "true_cost",
+  "kind": "long",
+  "angle": "Average commute time, costs per mile, value of time",
+  "keywords": [
+   "cost of commuting"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 64,
+  "viral_score": 66,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Census ACS; IRS mileage. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Leasing vs Buying a Car: The Full Cost Comparison",
+  "topic": "Leasing vs Buying a Car: The Full Cost Comparison",
+  "pillar": "true_cost",
+  "kind": "long",
+  "angle": "3 scenarios over 9 years",
+  "keywords": [
+   "lease vs buy car"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 76,
+  "viral_score": 58,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Buy Now, Pay Later: What It Really Costs",
+  "topic": "Buy Now, Pay Later: What It Really Costs",
+  "pillar": "true_cost",
+  "kind": "long",
+  "angle": "Late fees, overspending research, APR equivalents",
+  "keywords": [
+   "buy now pay later"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 66,
+  "viral_score": 64,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: CFPB BNPL reports. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The True Cost of a College Degree, Including Lost Earnings",
+  "topic": "The True Cost of a College Degree, Including Lost Earnings",
+  "pillar": "true_cost",
+  "kind": "long",
+  "angle": "Tuition + 4 years of foregone wages vs wage premium",
+  "keywords": [
+   "is college worth it"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 72,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: NCES; BLS; NY Fed. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Payday Loans: What a 400% APR Really Means",
+  "topic": "Payday Loans: What a 400% APR Really Means",
+  "pillar": "true_cost",
+  "kind": "long",
+  "angle": "Fee to APR translation and rollover chart",
+  "keywords": [
+   "payday loan apr"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 64,
+  "viral_score": 62,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: CFPB research. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Inflation Explained in 10 Charts",
+  "topic": "Inflation Explained in 10 Charts",
+  "pillar": "economy",
+  "kind": "long",
+  "angle": "What CPI measures, what drives it, who it hurts",
+  "keywords": [
+   "inflation explained"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 78,
+  "viral_score": 64,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS CPI; FRED. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "What Actually Happens When the Fed Raises Rates",
+  "topic": "What Actually Happens When the Fed Raises Rates",
+  "pillar": "economy",
+  "kind": "long",
+  "angle": "Transmission: mortgages, cards, savings, jobs",
+  "keywords": [
+   "fed raises rates"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 76,
+  "viral_score": 62,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: FRED FEDFUNDS, MORTGAGE30US. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The National Debt Explained Without the Panic",
+  "topic": "The National Debt Explained Without the Panic",
+  "pillar": "economy",
+  "kind": "long",
+  "angle": "Debt vs GDP, interest cost, who holds it",
+  "keywords": [
+   "national debt explained"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 74,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Treasury; FRED GFDEGDQ188S. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Every US Recession Since 1950: How Long and What Came After",
+  "topic": "Every US Recession Since 1950: How Long and What Came After",
+  "pillar": "economy",
+  "kind": "long",
+  "angle": "Duration, unemployment peak, market recovery",
+  "keywords": [
+   "recession history"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 72,
+  "viral_score": 66,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: NBER; FRED UNRATE. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Why Prices Rarely Go Back Down",
+  "topic": "Why Prices Rarely Go Back Down",
+  "pillar": "economy",
+  "kind": "long",
+  "angle": "Disinflation vs deflation, wages vs prices",
+  "keywords": [
+   "why prices don't go down"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 70,
+  "viral_score": 68,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS CPI; FRED. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "How Stocks Performed After Every Recession",
+  "topic": "How Stocks Performed After Every Recession",
+  "pillar": "economy",
+  "kind": "long",
+  "angle": "S&P 500 1, 3, 5 years after each trough",
+  "keywords": [
+   "stock market after recession"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 70,
+  "viral_score": 66,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Shiller data; NBER. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Who Owns the Stock Market? Wealth, Plotted",
+  "topic": "Who Owns the Stock Market? Wealth, Plotted",
+  "pillar": "economy",
+  "kind": "long",
+  "angle": "Share of equities by wealth percentile",
+  "keywords": [
+   "who owns stocks"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 66,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Fed Distributional Financial Accounts. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The Unemployment Rate: What the Number Misses",
+  "topic": "The Unemployment Rate: What the Number Misses",
+  "pillar": "economy",
+  "kind": "long",
+  "angle": "U-3 vs U-6, participation rate",
+  "keywords": [
+   "unemployment rate explained"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 60,
+  "viral_score": 58,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS; FRED U6RATE. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "What Makes a Currency Strong? The Dollar, Plotted",
+  "topic": "What Makes a Currency Strong? The Dollar, Plotted",
+  "pillar": "economy",
+  "kind": "long",
+  "angle": "Dollar index, rates, trade",
+  "keywords": [
+   "strong dollar"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 60,
+  "viral_score": 58,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: FRED DTWEXBGS. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Shrinkflation: What the Official Data Says",
+  "topic": "Shrinkflation: What the Official Data Says",
+  "pillar": "economy",
+  "kind": "long",
+  "angle": "How BLS adjusts for size changes",
+  "keywords": [
+   "shrinkflation"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 66,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS research on downsizing. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Are Millennials Worse Off Than Their Parents? The Data",
+  "topic": "Are Millennials Worse Off Than Their Parents? The Data",
+  "pillar": "myth_vs_data",
+  "kind": "long",
+  "angle": "Income, wealth, home ownership at same age",
+  "keywords": [
+   "millennials vs boomers"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 72,
+  "viral_score": 80,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Fed SCF; Census. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Is Real Estate Always a Good Investment? 50 Years of Data",
+  "topic": "Is Real Estate Always a Good Investment? 50 Years of Data",
+  "pillar": "myth_vs_data",
+  "kind": "long",
+  "angle": "Real home prices vs stocks, with leverage caveats",
+  "keywords": [
+   "real estate vs stocks"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 74,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Shiller home price index; S&P. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Missing the 10 Best Days: Does Market Timing Work?",
+  "topic": "Missing the 10 Best Days: Does Market Timing Work?",
+  "pillar": "myth_vs_data",
+  "kind": "long",
+  "angle": "Best days cluster near worst days",
+  "keywords": [
+   "market timing"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 74,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: S&P daily data; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Is Renting Throwing Money Away? The Data",
+  "topic": "Is Renting Throwing Money Away? The Data",
+  "pillar": "myth_vs_data",
+  "kind": "long",
+  "angle": "Unrecoverable costs of owning vs renting",
+  "keywords": [
+   "is renting throwing money away"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 78,
+  "viral_score": 76,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: FRED; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Gold vs Stocks Over 50 Years",
+  "topic": "Gold vs Stocks Over 50 Years",
+  "pillar": "myth_vs_data",
+  "kind": "long",
+  "angle": "Real returns, drawdowns, inflation hedge claim",
+  "keywords": [
+   "gold vs stocks"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 76,
+  "viral_score": 68,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: FRED; S&P. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Do Most Lottery Winners Go Broke? What Research Says",
+  "topic": "Do Most Lottery Winners Go Broke? What Research Says",
+  "pillar": "myth_vs_data",
+  "kind": "long",
+  "angle": "Claim origin vs studies",
+  "keywords": [
+   "lottery winners broke"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 70,
+  "viral_score": 78,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: NBER research; Hankins et al.. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "6 Credit Score Claims, Checked Against the Data",
+  "topic": "6 Credit Score Claims, Checked Against the Data",
+  "pillar": "myth_vs_data",
+  "kind": "long",
+  "angle": "Checking hurts? Carrying a balance helps?",
+  "keywords": [
+   "credit score myths"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 72,
+  "viral_score": 60,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: CFPB; FICO public docs. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Does More Money Make You Happier? The Data",
+  "topic": "Does More Money Make You Happier? The Data",
+  "pillar": "myth_vs_data",
+  "kind": "long",
+  "angle": "Kahneman/Killingsworth 2023 adversarial collaboration",
+  "keywords": [
+   "money and happiness"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 70,
+  "viral_score": 74,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: PNAS 2023. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Are Taxes Higher Than Ever? US Tax Rates Since 1950",
+  "topic": "Are Taxes Higher Than Ever? US Tax Rates Since 1950",
+  "pillar": "myth_vs_data",
+  "kind": "long",
+  "angle": "Top marginal vs effective rates",
+  "keywords": [
+   "tax rates history"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 66,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Tax Policy Center; CBO. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Is Social Security Going Bankrupt? The Trustees Report",
+  "topic": "Is Social Security Going Bankrupt? The Trustees Report",
+  "pillar": "myth_vs_data",
+  "kind": "long",
+  "angle": "Depletion vs bankruptcy, payable benefit share",
+  "keywords": [
+   "social security running out"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 78,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: SSA Trustees Report. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Can You Retire on $1 Million? Run the Numbers",
+  "topic": "Can You Retire on $1 Million? Run the Numbers",
+  "pillar": "run_the_numbers",
+  "kind": "long",
+  "angle": "Withdrawal rates, Social Security, inflation",
+  "keywords": [
+   "retire on 1 million"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 84,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calc; SSA. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Pay Off Student Loans or Invest? Run the Numbers",
+  "topic": "Pay Off Student Loans or Invest? Run the Numbers",
+  "pillar": "run_the_numbers",
+  "kind": "long",
+  "angle": "Break-even interest rate, risk",
+  "keywords": [
+   "pay off student loans or invest"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 74,
+  "viral_score": 60,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "How Long Will $500,000 Last in Retirement?",
+  "topic": "How Long Will $500,000 Last in Retirement?",
+  "pillar": "run_the_numbers",
+  "kind": "long",
+  "angle": "Spending levels x returns",
+  "keywords": [
+   "how long will 500k last"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 80,
+  "viral_score": 64,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Roth vs Traditional IRA: Run the Numbers",
+  "topic": "Roth vs Traditional IRA: Run the Numbers",
+  "pillar": "run_the_numbers",
+  "kind": "long",
+  "angle": "Tax rate now vs later, 3 cases",
+  "keywords": [
+   "roth vs traditional"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 76,
+  "viral_score": 56,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: IRS; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Social Security at 62, 67 or 70? Run the Numbers",
+  "topic": "Social Security at 62, 67 or 70? Run the Numbers",
+  "pillar": "run_the_numbers",
+  "kind": "long",
+  "angle": "Break-even ages, longevity tables",
+  "keywords": [
+   "when to claim social security"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 82,
+  "viral_score": 64,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: SSA; actuarial tables. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "How Much Should You Have Saved by 30, 40 and 50?",
+  "topic": "How Much Should You Have Saved by 30, 40 and 50?",
+  "pillar": "run_the_numbers",
+  "kind": "long",
+  "angle": "Benchmarks vs actual medians",
+  "keywords": [
+   "how much should I have saved by 30"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 86,
+  "viral_score": 74,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Fed SCF; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Can a Couple Live on $50,000 a Year? Run the Numbers",
+  "topic": "Can a Couple Live on $50,000 a Year? Run the Numbers",
+  "pillar": "run_the_numbers",
+  "kind": "long",
+  "angle": "Budget by region with real prices",
+  "keywords": [
+   "live on 50k a year"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 72,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: BLS CEX; BEA RPP. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Is an Electric Car Cheaper Over 5 Years? Run the Numbers",
+  "topic": "Is an Electric Car Cheaper Over 5 Years? Run the Numbers",
+  "pillar": "run_the_numbers",
+  "kind": "long",
+  "angle": "Purchase, energy, maintenance, depreciation",
+  "keywords": [
+   "ev vs gas cost"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 76,
+  "viral_score": 66,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: EIA; DOE AFDC; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Should You Refinance? The Break-Even Math",
+  "topic": "Should You Refinance? The Break-Even Math",
+  "pillar": "run_the_numbers",
+  "kind": "long",
+  "angle": "Closing costs vs monthly savings",
+  "keywords": [
+   "refinance break even"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 72,
+  "viral_score": 50,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: calc; FRED. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "What If You Invested Your Car Payment Instead?",
+  "topic": "What If You Invested Your Car Payment Instead?",
+  "pillar": "run_the_numbers",
+  "kind": "long",
+  "angle": "Average payment invested for 10-30 years",
+  "keywords": [
+   "invest car payment"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 68,
+  "viral_score": 74,
+  "evergreen": true,
+  "est_minutes": 10,
+  "cost_usd": 0.6,
+  "rationale": "Data: Experian avg payment; calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "$1 a Day Invested From Birth: What It Becomes at 65",
+  "topic": "$1 a Day Invested From Birth: What It Becomes at 65",
+  "pillar": "math_of",
+  "kind": "short",
+  "angle": "One line chart",
+  "keywords": [
+   "compound interest"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 60,
+  "viral_score": 80,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The Rule of 72 in One Chart",
+  "topic": "The Rule of 72 in One Chart",
+  "pillar": "math_of",
+  "kind": "short",
+  "angle": "Doubling times by rate",
+  "keywords": [
+   "rule of 72"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 58,
+  "viral_score": 66,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The Minimum Payment Trap in One Chart",
+  "topic": "The Minimum Payment Trap in One Chart",
+  "pillar": "math_of",
+  "kind": "short",
+  "angle": "Balance curve at minimum vs fixed payment",
+  "keywords": [
+   "credit card minimum payment"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 64,
+  "viral_score": 76,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Mortgage Rates Since 1971 in One Chart",
+  "topic": "Mortgage Rates Since 1971 in One Chart",
+  "pillar": "priced_out",
+  "kind": "short",
+  "angle": "Line chart with today's marker",
+  "keywords": [
+   "mortgage rates"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 60,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: FRED MORTGAGE30US. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "What a $30,000 Car Really Costs Over 6 Years",
+  "topic": "What a $30,000 Car Really Costs Over 6 Years",
+  "pillar": "true_cost",
+  "kind": "short",
+  "angle": "Stacked total",
+  "keywords": [
+   "car cost"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 60,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: calc; AAA. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "What $100 From the Year 2000 Buys Today",
+  "topic": "What $100 From the Year 2000 Buys Today",
+  "pillar": "economy",
+  "kind": "short",
+  "angle": "Purchasing power line",
+  "keywords": [
+   "inflation calculator"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 62,
+  "viral_score": 74,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: BLS CPI. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The Median US Salary in One Chart",
+  "topic": "The Median US Salary in One Chart",
+  "pillar": "paycheck",
+  "kind": "short",
+  "angle": "Distribution with median marker",
+  "keywords": [
+   "median salary"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 66,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: BLS. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Rent vs Wages Since 2000 in One Chart",
+  "topic": "Rent vs Wages Since 2000 in One Chart",
+  "pillar": "priced_out",
+  "kind": "short",
+  "angle": "Two indexed lines",
+  "keywords": [
+   "rent vs wages"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 60,
+  "viral_score": 78,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: FRED; BLS. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "What a 1% Fee Costs Over 40 Years",
+  "topic": "What a 1% Fee Costs Over 40 Years",
+  "pillar": "math_of",
+  "kind": "short",
+  "angle": "Versus card",
+  "keywords": [
+   "investment fees"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 60,
+  "viral_score": 74,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "How Long $1 Million Lasts at 4% Withdrawals",
+  "topic": "How Long $1 Million Lasts at 4% Withdrawals",
+  "pillar": "run_the_numbers",
+  "kind": "short",
+  "angle": "Balance over time, 3 return paths",
+  "keywords": [
+   "retire on 1 million"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 66,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The S&P 500's Worst Years in One Chart",
+  "topic": "The S&P 500's Worst Years in One Chart",
+  "pillar": "economy",
+  "kind": "short",
+  "angle": "Bar chart of annual returns",
+  "keywords": [
+   "stock market crash"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 58,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: S&P annual returns. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Missing the 10 Best Market Days in One Chart",
+  "topic": "Missing the 10 Best Market Days in One Chart",
+  "pillar": "myth_vs_data",
+  "kind": "short",
+  "angle": "Two bars",
+  "keywords": [
+   "market timing"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 58,
+  "viral_score": 74,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "What a $100,000 Salary Takes Home",
+  "topic": "What a $100,000 Salary Takes Home",
+  "pillar": "paycheck",
+  "kind": "short",
+  "angle": "Waterfall",
+  "keywords": [
+   "100k after tax"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 70,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: IRS. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "House Price to Income Since 1985 in One Chart",
+  "topic": "House Price to Income Since 1985 in One Chart",
+  "pillar": "priced_out",
+  "kind": "short",
+  "angle": "Ratio line",
+  "keywords": [
+   "housing affordability"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 62,
+  "viral_score": 80,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: FRED; Census. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Average Credit Card APR Since 1995 in One Chart",
+  "topic": "Average Credit Card APR Since 1995 in One Chart",
+  "pillar": "math_of",
+  "kind": "short",
+  "angle": "Line chart",
+  "keywords": [
+   "credit card apr"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 56,
+  "viral_score": 70,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: Fed G.19. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "The Cost of Waiting 10 Years to Invest",
+  "topic": "The Cost of Waiting 10 Years to Invest",
+  "pillar": "math_of",
+  "kind": "short",
+  "angle": "Two curves",
+  "keywords": [
+   "start investing early"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 60,
+  "viral_score": 76,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Daily Coffee vs Retirement: The Honest Math",
+  "topic": "Daily Coffee vs Retirement: The Honest Math",
+  "pillar": "true_cost",
+  "kind": "short",
+  "angle": "Fair comparison, not a lecture",
+  "keywords": [
+   "latte factor"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 58,
+  "viral_score": 78,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: calc. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "College Tuition vs Inflation Since 1980",
+  "topic": "College Tuition vs Inflation Since 1980",
+  "pillar": "priced_out",
+  "kind": "short",
+  "angle": "Indexed lines",
+  "keywords": [
+   "college tuition"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 58,
+  "viral_score": 76,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: NCES; BLS. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Hours at Minimum Wage to Rent an Apartment",
+  "topic": "Hours at Minimum Wage to Rent an Apartment",
+  "pillar": "paycheck",
+  "kind": "short",
+  "angle": "Bar chart by state",
+  "keywords": [
+   "minimum wage rent"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 58,
+  "viral_score": 78,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: NLIHC. Scores are editorial estimates.",
+  "source": "seed"
+ },
+ {
+  "title": "Gold vs the S&P 500 Since 1971 in One Chart",
+  "topic": "Gold vs the S&P 500 Since 1971 in One Chart",
+  "pillar": "myth_vs_data",
+  "kind": "short",
+  "angle": "Two indexed lines",
+  "keywords": [
+   "gold vs stocks"
+  ],
+  "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners",
+  "search_score": 60,
+  "viral_score": 72,
+  "evergreen": true,
+  "est_minutes": 0.75,
+  "cost_usd": 0.15,
+  "rationale": "Data: FRED; S&P. Scores are editorial estimates.",
+  "source": "seed"
+ }
+]

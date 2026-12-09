@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h2>Bağlantılar</h2>
+<div class="row"><div class="grow">YouTube kanalı</div>{% if yt_ok %}<span class="pill on">Bağlı</span>{% else %}<a class="btn p" href="/auth/youtube">Google ile bağla</a>{% endif %}</div>
+{% for k, ok in secrets_ok.items() %}<div class="row small"><div class="grow mono">{{ k }}</div><span class="pill {{ 'on' if ok else '' }}">{{ 'tanımlı' if ok else 'yok' }}</span></div>{% endfor %}
+<p class="small muted">Anahtarlar panelde gösterilmez ve kodda saklanmaz. Sunucudaki .env dosyasına girilir (README, adım 5). YouTube bağlantısı yalnızca yükleme, yorum ve analiz izinlerini ister.</p></div>
+
+<form method="post" action="/settings"><input type="hidden" name="csrf" value="{{ csrf }}">
+<div class="card"><h2>Otomasyon</h2>
+<label class="chk"><input type="checkbox" name="enabled" {{ 'checked' if c.automation.enabled }}> Otomasyon açık</label>
+<label class="chk"><input type="checkbox" name="dry_run" {{ 'checked' if c.automation.dry_run }}> Deneme modu (YouTube'a hiçbir şey yüklenmez)</label>
+<div class="grid2"><div><label>Kaç gün önceden üret</label><input type="number" name="produce_ahead_days" value="{{ c.automation.produce_ahead_days }}" min="1" max="14"></div>
+<div><label>Döngü başına en fazla video</label><input type="number" name="max_videos_per_cycle" value="{{ c.automation.max_videos_per_cycle }}" min="1" max="5"></div></div></div>
+
+<div class="card"><h2>Yayın sıklığı</h2>{% set dn = {'mon':'Pzt','tue':'Sal','wed':'Çar','thu':'Per','fri':'Cum','sat':'Cmt','sun':'Paz'} %}
+<label>Uzun video günleri</label><div class="btns">{% for d in dn %}<label class="chk"><input type="checkbox" name="long_days" value="{{ d }}" {{ 'checked' if d in c.schedule.long.days }}>{{ dn[d] }}</label>{% endfor %}</div>
+<div class="grid2"><div><label>Uzun video saati (ABD Doğu)</label><input type="time" name="long_time" value="{{ c.schedule.long.time }}"></div>
+<div><label>Short saati</label><input type="time" name="short_time" value="{{ c.schedule.short.time }}"></div></div>
+<label>Short günleri</label><div class="btns">{% for d in dn %}<label class="chk"><input type="checkbox" name="short_days" value="{{ d }}" {{ 'checked' if d in c.schedule.short.days }}>{{ dn[d] }}</label>{% endfor %}</div>
+<label>Günde kaç Short</label><input type="number" name="shorts_per_day" value="{{ c.schedule.shorts_per_day }}" min="0" max="3"></div>
+
+<div class="card"><h2>Bütçe (USD)</h2><div class="grid2"><div><label>Günlük limit</label><input type="number" step="0.5" name="daily_usd" value="{{ c.budget.daily_usd }}"></div>
+<div><label>Aylık limit</label><input type="number" step="1" name="monthly_usd" value="{{ c.budget.monthly_usd }}"></div></div>
+<p class="small muted">Limit aşılınca ücretli API çağrıları durur. Ücretli abonelik veya satın alma sistem tarafından asla başlatılmaz.</p></div>
+
+<div class="card"><h2>İçerik sütunları</h2>{% for p in c.content.pillars %}<div class="row"><label class="chk grow"><input type="checkbox" name="pillar_{{ p.key }}" {{ 'checked' if p.active }}> {{ p.name }}</label>
+<input type="number" step="0.1" min="0" max="3" name="weight_{{ p.key }}" value="{{ p.weight }}" style="width:80px"></div>{% endfor %}
+<p class="small muted">Ağırlıklar, yeterli veri olunca sistem tarafından performansa göre kendiliğinden ayarlanır.</p></div>
+
+<div class="card"><h2>Ses ve topluluk</h2><div class="grid2"><div><label>Kokoro sesi</label><select name="tts_voice">{% for v in ['af_heart','af_bella','af_nicole','am_michael','am_fenrir','bf_emma','bm_george'] %}<option {{ 'selected' if v == c.tts.voice }}>{{ v }}</option>{% endfor %}</select></div>
+<div><label>Konuşma hızı</label><input type="number" step="0.02" min="0.8" max="1.2" name="tts_speed" value="{{ c.tts.speed }}"></div></div>
+<label class="chk"><input type="checkbox" name="auto_reply" {{ 'checked' if c.get('community', {}).get('auto_reply') }}> Basit sorulara otomatik yanıt (günde en fazla 10)</label>
+<label class="chk"><input type="checkbox" name="api_audited" {{ 'checked' if c.publishing.api_audited }}> Google API denetimi onaylandı (yüklemeler otomatik zamanlanır)</label></div>
+<p><button class="p" style="width:100%">Ayarları kaydet</button></p></form>
+<p class="small muted" style="text-align:center"><a href="/logout">Çıkış</a></p>
+{% endblock %}

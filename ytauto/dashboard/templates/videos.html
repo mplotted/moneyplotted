@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="chips"><a href="/videos" class="{{ 'act' if not status else '' }}">Tümü</a>
+{% for s in ['planned','scripted','rendered','ready','qc_failed','scheduled','published','failed','cancelled'] %}
+<a href="/videos?status={{ s }}" class="{{ 'act' if status == s else '' }}">{{ STATUS_TR[s] }} {{ counts.get(s, 0) }}</a>{% endfor %}</div>
+<div class="card">{% for v in rows %}
+<a class="row" href="/videos/{{ v.id }}">{% if v.kind == 'long' and v.meta.thumbnails %}<img src="/media/{{ v.id }}/{{ v.meta.thumbnails[v.meta.get('thumbnail_choice', 0)].split('/')[-1] }}" style="width:96px;border-radius:6px">{% else %}<span style="width:96px;text-align:center;font-size:28px">{{ '🎞' if v.kind == 'long' else '📱' }}</span>{% endif %}
+<div class="grow"><div class="t">{{ v.title }}</div><div class="small muted">{{ v.kind }} · {{ v.slot_at|short }} UTC{% if v.cost_usd %} · {{ v.cost_usd|money }}{% endif %}</div></div>
+<span class="pill {{ 'on' if v.status in ('ready','published') else 'warn' if v.status in ('qc_failed',) else 'off' if v.status == 'failed' else '' }}">{{ STATUS_TR.get(v.status, v.status) }}</span></a>
+{% else %}<p class="muted">Video yok.</p>{% endfor %}</div>{% endblock %}

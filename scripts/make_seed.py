@@ -1,0 +1,128 @@
+"""Builds data/ideas_seed.json. Scores are editorial ESTIMATES (0-100), not measured search volumes;
+the system re-ranks ideas with real channel performance once data exists."""
+import json
+from pathlib import Path
+
+L = "long"; S = "short"
+# (title, pillar, kind, search, viral, evergreen, angle, keywords, data sources)
+IDEAS = [
+ # ---------------- The Math Of… (math_of)
+ ("Paying Off Your Mortgage Early vs Investing: The Math", "math_of", L, 80, 62, 1, "Same extra $500/month, two paths, three rate scenarios", ["pay off mortgage early", "invest or pay off mortgage"], "amortization calc; FRED MORTGAGE30US"),
+ ("Why a 401(k) Match Beats Almost Any Investment Return", "math_of", L, 74, 58, 1, "Match = instant 50-100% return; lifetime value of skipping it", ["401k match", "employer match"], "calculator; BLS NCS benefits data"),
+ ("Paying the Minimum on $5,000 at 24% APR: How Long It Takes", "math_of", L, 78, 72, 1, "Month-by-month payoff chart, total interest, fixed-payment alternative", ["credit card minimum payment", "credit card interest"], "amortization calc; Fed G.19 APR"),
+ ("Can a Median Salary Make You a Millionaire? The Math", "math_of", L, 76, 74, 1, "Median earnings x savings rates x returns, years to $1M", ["millionaire median income", "how to become a millionaire"], "BLS median weekly earnings; calc"),
+ ("The 4% Rule Explained With a Century of Market Data", "math_of", L, 79, 60, 1, "Trinity-style success rates, what 4% means in dollars", ["4% rule", "safe withdrawal rate"], "Shiller data; Trinity study"),
+ ("Student Loans: Standard vs Income-Driven Repayment, Plotted", "math_of", L, 72, 55, 1, "Total paid under each plan for 3 salary paths", ["student loan repayment plans", "IDR vs standard"], "studentaid.gov rules; calc"),
+ ("48 vs 72 vs 84-Month Car Loans: What You Really Pay", "math_of", L, 75, 66, 1, "Same car, three terms: interest, negative equity timeline", ["72 month car loan", "car loan term"], "calc; Fed consumer credit G.19"),
+ ("What a Raise Is Really Worth After Lifestyle Creep", "math_of", L, 60, 64, 1, "Raise -> taxes -> spending drift -> retirement impact", ["lifestyle creep", "raise"], "calc; IRS brackets"),
+ ("Lump Sum vs Dollar-Cost Averaging: What the Data Says", "math_of", L, 72, 55, 1, "Rolling-period comparison since 1926", ["lump sum vs dca", "dollar cost averaging"], "Shiller S&P data; calc"),
+ ("How Big Should Your Emergency Fund Be? The Math", "math_of", L, 70, 50, 1, "Job-loss duration data vs 3/6/12 months of expenses", ["emergency fund", "how much emergency fund"], "BLS unemployment duration; calc"),
+ ("Index Funds vs Stock Pickers Over 20 Years", "math_of", L, 74, 66, 1, "Share of active funds beating the index by horizon", ["index funds vs active", "SPIVA"], "S&P SPIVA scorecard"),
+ ("Debt Avalanche vs Snowball: Which Pays Off Faster?", "math_of", L, 73, 55, 1, "Same 4 debts, both methods, months and interest", ["debt snowball vs avalanche"], "calc"),
+ ("How Compound Interest Works Against You on Debt", "math_of", L, 66, 60, 1, "Mirror image of ep001: compounding on balances", ["compound interest debt"], "calc; Fed G.19"),
+ ("The Math of Saving 10%, 15% or 20% of Your Income", "math_of", L, 68, 58, 1, "Savings rate -> years to retirement", ["savings rate", "how much should I save"], "calc"),
+ # ---------------- Priced Out (priced_out)
+ ("Rent vs Buy: The Math Nobody Shows You", "priced_out", L, 88, 76, 1, "Full cost of owning vs renting + investing the difference", ["rent vs buy", "is renting a waste of money"], "FRED rents, prices, mortgage rates; calc"),
+ ("How Many Years of Salary a House Costs: 1985 vs Today", "priced_out", L, 80, 82, 1, "Price-to-income ratio over time, by region", ["house price to income ratio", "housing affordability"], "FRED MSPUS; Census median household income"),
+ ("Why Starter Homes Disappeared: The Data", "priced_out", L, 74, 78, 1, "New home size, lot size, land costs, zoning", ["starter homes", "small houses"], "Census Characteristics of New Housing"),
+ ("The Real Cost of Owning a Home Beyond the Mortgage", "priced_out", L, 76, 64, 1, "Taxes, insurance, maintenance, HOA, opportunity cost", ["hidden costs of homeownership"], "Census AHS; insurance data"),
+ ("The Income You Need to Buy a Median-Priced Home", "priced_out", L, 82, 76, 1, "Required income vs median income over time", ["income needed to buy a house"], "FRED MSPUS, MORTGAGE30US; Census income"),
+ ("Why Rent Keeps Rising: Supply, Demand and the Data", "priced_out", L, 78, 70, 1, "Household formation vs completions vs rents", ["why is rent so high"], "FRED CUSR0000SEHA; Census completions"),
+ ("Why First-Time Home Buyers Keep Getting Older", "priced_out", L, 70, 72, 1, "Buyer age trend and the down-payment gap", ["first time home buyer age"], "NAR Profile of Home Buyers and Sellers"),
+ ("Mortgage Rates Since 1971: Why 3% Was the Exception", "priced_out", L, 77, 70, 1, "Long history of 30-year rates and payments on the same house", ["mortgage rates history"], "FRED MORTGAGE30US"),
+ ("How Much House Can You Afford? The 28/36 Rule, Plotted", "priced_out", L, 80, 55, 1, "Rule applied to 5 incomes at today's rates", ["how much house can I afford", "28/36 rule"], "calc"),
+ ("College Costs vs Wages Since 1980", "priced_out", L, 72, 74, 1, "Tuition growth vs wage growth vs CPI", ["college tuition increase"], "NCES Digest; BLS CPI"),
+ ("Childcare vs Rent: What Families Actually Pay", "priced_out", L, 66, 70, 1, "Childcare cost share of income by state", ["childcare cost"], "DOL National Database of Childcare Prices"),
+ ("Why Groceries Feel So Expensive: Food Prices vs Wages", "priced_out", L, 74, 72, 1, "Food-at-home CPI vs wages since 2019", ["grocery prices", "food inflation"], "BLS CPI food at home; wages"),
+ # ---------------- Paycheck Data (paycheck)
+ ("What the Median American Earns (And Why the Average Misleads)", "paycheck", L, 80, 72, 1, "Median vs mean, distribution chart, by age", ["average salary us", "median income"], "BLS; Census CPS"),
+ ("How Much You Need to Earn to Be in the Top 10%", "paycheck", L, 82, 76, 1, "Income percentiles for individuals and households", ["top 10 percent income"], "Census CPS ASEC; IRS SOI"),
+ ("Salary by College Major: Starting vs Mid-Career Pay", "paycheck", L, 80, 70, 1, "Early vs mid-career earnings, underemployment rate", ["highest paying majors"], "NY Fed labor market for recent grads"),
+ ("Do Trade Jobs Pay More Than College Jobs? The Data", "paycheck", L, 78, 76, 1, "Median pay, training cost, lifetime earnings", ["trade school vs college"], "BLS OES; calc"),
+ ("Where a $75,000 Salary Goes Furthest in the US", "paycheck", L, 76, 74, 1, "Regional price parities adjust the same salary", ["cost of living by state"], "BEA Regional Price Parities"),
+ ("The Gender Pay Gap: What the Data Actually Shows", "paycheck", L, 70, 70, 1, "Raw vs adjusted gap, by age, careful sourcing", ["gender pay gap"], "BLS; Census"),
+ ("Wages After Inflation Since 1979: Who Got Ahead?", "paycheck", L, 72, 72, 1, "Real wage growth by percentile", ["real wages"], "EPI State of Working America; BLS"),
+ ("Job Switchers vs Job Stayers: Who Gets Bigger Raises?", "paycheck", L, 70, 64, 1, "Wage growth tracker by switcher status", ["should I switch jobs for a raise"], "Atlanta Fed Wage Growth Tracker"),
+ ("What a $100,000 Salary Takes Home in 10 States", "paycheck", L, 80, 72, 1, "Federal + state + FICA, side by side", ["100k salary after tax"], "IRS brackets; state tax tables"),
+ ("Your Paycheck Explained: Where Every Dollar Goes", "paycheck", L, 68, 60, 1, "Gross to net waterfall chart", ["paycheck deductions explained"], "IRS; SSA"),
+ ("What Teachers, Nurses and Engineers Really Earn", "paycheck", L, 74, 66, 1, "Median pay and range by occupation", ["teacher salary", "nurse salary"], "BLS OES"),
+ ("How Many Hours at Minimum Wage to Afford Rent", "paycheck", L, 72, 78, 1, "Housing wage vs minimum wage by state", ["minimum wage rent"], "NLIHC Out of Reach; DOL"),
+ # ---------------- True Cost (true_cost)
+ ("The True Cost of Owning a Car for 10 Years", "true_cost", L, 78, 72, 1, "Depreciation, fuel, insurance, repairs, financing", ["cost of owning a car"], "AAA Your Driving Costs; calc"),
+ ("New vs Used Car: Total Cost Over 10 Years", "true_cost", L, 80, 66, 1, "Two purchase paths with the same budget", ["new vs used car"], "AAA; Edmunds depreciation; calc"),
+ ("The True Cost of Raising a Child to 18", "true_cost", L, 78, 74, 1, "USDA estimate updated for inflation, by category", ["cost of raising a child"], "USDA Expenditures on Children; CPI"),
+ ("The True Cost of a Dog Over Its Lifetime", "true_cost", L, 70, 72, 1, "First year vs annual costs, by size", ["cost of owning a dog"], "ASPCA; APPA survey"),
+ ("The Honest Math on Daily Coffee and Retirement", "true_cost", L, 70, 76, 1, "The latte-factor argument checked fairly", ["latte factor", "coffee retirement"], "calc; BLS CPI"),
+ ("What the Average Household Spends on Subscriptions", "true_cost", L, 66, 64, 1, "Category spending trend, honest ranges", ["subscription spending"], "BLS Consumer Expenditure Survey"),
+ ("A Wedding vs a Down Payment: The Opportunity Cost", "true_cost", L, 62, 70, 1, "Average wedding cost invested vs used for a down payment", ["wedding cost"], "The Knot survey; calc"),
+ ("The True Cost of Commuting: Time and Money", "true_cost", L, 64, 66, 1, "Average commute time, costs per mile, value of time", ["cost of commuting"], "Census ACS; IRS mileage"),
+ ("Leasing vs Buying a Car: The Full Cost Comparison", "true_cost", L, 76, 58, 1, "3 scenarios over 9 years", ["lease vs buy car"], "calc"),
+ ("Buy Now, Pay Later: What It Really Costs", "true_cost", L, 66, 64, 1, "Late fees, overspending research, APR equivalents", ["buy now pay later"], "CFPB BNPL reports"),
+ ("The True Cost of a College Degree, Including Lost Earnings", "true_cost", L, 72, 70, 1, "Tuition + 4 years of foregone wages vs wage premium", ["is college worth it"], "NCES; BLS; NY Fed"),
+ ("Payday Loans: What a 400% APR Really Means", "true_cost", L, 64, 62, 1, "Fee to APR translation and rollover chart", ["payday loan apr"], "CFPB research"),
+ # ---------------- Economy, Plotted (economy)
+ ("Inflation Explained in 10 Charts", "economy", L, 78, 64, 1, "What CPI measures, what drives it, who it hurts", ["inflation explained"], "BLS CPI; FRED"),
+ ("What Actually Happens When the Fed Raises Rates", "economy", L, 76, 62, 1, "Transmission: mortgages, cards, savings, jobs", ["fed raises rates"], "FRED FEDFUNDS, MORTGAGE30US"),
+ ("The National Debt Explained Without the Panic", "economy", L, 74, 70, 1, "Debt vs GDP, interest cost, who holds it", ["national debt explained"], "Treasury; FRED GFDEGDQ188S"),
+ ("Every US Recession Since 1950: How Long and What Came After", "economy", L, 72, 66, 1, "Duration, unemployment peak, market recovery", ["recession history"], "NBER; FRED UNRATE"),
+ ("Why Prices Rarely Go Back Down", "economy", L, 70, 68, 1, "Disinflation vs deflation, wages vs prices", ["why prices don't go down"], "BLS CPI; FRED"),
+ ("How Stocks Performed After Every Recession", "economy", L, 70, 66, 1, "S&P 500 1, 3, 5 years after each trough", ["stock market after recession"], "Shiller data; NBER"),
+ ("Who Owns the Stock Market? Wealth, Plotted", "economy", L, 66, 72, 1, "Share of equities by wealth percentile", ["who owns stocks"], "Fed Distributional Financial Accounts"),
+ ("The Unemployment Rate: What the Number Misses", "economy", L, 60, 58, 1, "U-3 vs U-6, participation rate", ["unemployment rate explained"], "BLS; FRED U6RATE"),
+ ("What Makes a Currency Strong? The Dollar, Plotted", "economy", L, 60, 58, 1, "Dollar index, rates, trade", ["strong dollar"], "FRED DTWEXBGS"),
+ ("Shrinkflation: What the Official Data Says", "economy", L, 66, 70, 1, "How BLS adjusts for size changes", ["shrinkflation"], "BLS research on downsizing"),
+ # ---------------- Myth vs Data (myth_vs_data)
+ ("Are Millennials Worse Off Than Their Parents? The Data", "myth_vs_data", L, 72, 80, 1, "Income, wealth, home ownership at same age", ["millennials vs boomers"], "Fed SCF; Census"),
+ ("Is Real Estate Always a Good Investment? 50 Years of Data", "myth_vs_data", L, 74, 72, 1, "Real home prices vs stocks, with leverage caveats", ["real estate vs stocks"], "Shiller home price index; S&P"),
+ ("Missing the 10 Best Days: Does Market Timing Work?", "myth_vs_data", L, 74, 72, 1, "Best days cluster near worst days", ["market timing"], "S&P daily data; calc"),
+ ("Is Renting Throwing Money Away? The Data", "myth_vs_data", L, 78, 76, 1, "Unrecoverable costs of owning vs renting", ["is renting throwing money away"], "FRED; calc"),
+ ("Gold vs Stocks Over 50 Years", "myth_vs_data", L, 76, 68, 1, "Real returns, drawdowns, inflation hedge claim", ["gold vs stocks"], "FRED; S&P"),
+ ("Do Most Lottery Winners Go Broke? What Research Says", "myth_vs_data", L, 70, 78, 1, "Claim origin vs studies", ["lottery winners broke"], "NBER research; Hankins et al."),
+ ("6 Credit Score Claims, Checked Against the Data", "myth_vs_data", L, 72, 60, 1, "Checking hurts? Carrying a balance helps?", ["credit score myths"], "CFPB; FICO public docs"),
+ ("Does More Money Make You Happier? The Data", "myth_vs_data", L, 70, 74, 1, "Kahneman/Killingsworth 2023 adversarial collaboration", ["money and happiness"], "PNAS 2023"),
+ ("Are Taxes Higher Than Ever? US Tax Rates Since 1950", "myth_vs_data", L, 66, 70, 1, "Top marginal vs effective rates", ["tax rates history"], "Tax Policy Center; CBO"),
+ ("Is Social Security Going Bankrupt? The Trustees Report", "myth_vs_data", L, 78, 72, 1, "Depletion vs bankruptcy, payable benefit share", ["social security running out"], "SSA Trustees Report"),
+ # ---------------- Run the Numbers (run_the_numbers)
+ ("Can You Retire on $1 Million? Run the Numbers", "run_the_numbers", L, 84, 70, 1, "Withdrawal rates, Social Security, inflation", ["retire on 1 million"], "calc; SSA"),
+ ("Pay Off Student Loans or Invest? Run the Numbers", "run_the_numbers", L, 74, 60, 1, "Break-even interest rate, risk", ["pay off student loans or invest"], "calc"),
+ ("How Long Will $500,000 Last in Retirement?", "run_the_numbers", L, 80, 64, 1, "Spending levels x returns", ["how long will 500k last"], "calc"),
+ ("Roth vs Traditional IRA: Run the Numbers", "run_the_numbers", L, 76, 56, 1, "Tax rate now vs later, 3 cases", ["roth vs traditional"], "IRS; calc"),
+ ("Social Security at 62, 67 or 70? Run the Numbers", "run_the_numbers", L, 82, 64, 1, "Break-even ages, longevity tables", ["when to claim social security"], "SSA; actuarial tables"),
+ ("How Much Should You Have Saved by 30, 40 and 50?", "run_the_numbers", L, 86, 74, 1, "Benchmarks vs actual medians", ["how much should I have saved by 30"], "Fed SCF; calc"),
+ ("Can a Couple Live on $50,000 a Year? Run the Numbers", "run_the_numbers", L, 72, 70, 1, "Budget by region with real prices", ["live on 50k a year"], "BLS CEX; BEA RPP"),
+ ("Is an Electric Car Cheaper Over 5 Years? Run the Numbers", "run_the_numbers", L, 76, 66, 1, "Purchase, energy, maintenance, depreciation", ["ev vs gas cost"], "EIA; DOE AFDC; calc"),
+ ("Should You Refinance? The Break-Even Math", "run_the_numbers", L, 72, 50, 1, "Closing costs vs monthly savings", ["refinance break even"], "calc; FRED"),
+ ("What If You Invested Your Car Payment Instead?", "run_the_numbers", L, 68, 74, 1, "Average payment invested for 10-30 years", ["invest car payment"], "Experian avg payment; calc"),
+ # ---------------- Shorts (one chart, one insight)
+ ("$1 a Day Invested From Birth: What It Becomes at 65", "math_of", S, 60, 80, 1, "One line chart", ["compound interest"], "calc"),
+ ("The Rule of 72 in One Chart", "math_of", S, 58, 66, 1, "Doubling times by rate", ["rule of 72"], "calc"),
+ ("The Minimum Payment Trap in One Chart", "math_of", S, 64, 76, 1, "Balance curve at minimum vs fixed payment", ["credit card minimum payment"], "calc"),
+ ("Mortgage Rates Since 1971 in One Chart", "priced_out", S, 60, 70, 1, "Line chart with today's marker", ["mortgage rates"], "FRED MORTGAGE30US"),
+ ("What a $30,000 Car Really Costs Over 6 Years", "true_cost", S, 60, 72, 1, "Stacked total", ["car cost"], "calc; AAA"),
+ ("What $100 From the Year 2000 Buys Today", "economy", S, 62, 74, 1, "Purchasing power line", ["inflation calculator"], "BLS CPI"),
+ ("The Median US Salary in One Chart", "paycheck", S, 66, 72, 1, "Distribution with median marker", ["median salary"], "BLS"),
+ ("Rent vs Wages Since 2000 in One Chart", "priced_out", S, 60, 78, 1, "Two indexed lines", ["rent vs wages"], "FRED; BLS"),
+ ("What a 1% Fee Costs Over 40 Years", "math_of", S, 60, 74, 1, "Versus card", ["investment fees"], "calc"),
+ ("How Long $1 Million Lasts at 4% Withdrawals", "run_the_numbers", S, 66, 70, 1, "Balance over time, 3 return paths", ["retire on 1 million"], "calc"),
+ ("The S&P 500's Worst Years in One Chart", "economy", S, 58, 72, 1, "Bar chart of annual returns", ["stock market crash"], "S&P annual returns"),
+ ("Missing the 10 Best Market Days in One Chart", "myth_vs_data", S, 58, 74, 1, "Two bars", ["market timing"], "calc"),
+ ("What a $100,000 Salary Takes Home", "paycheck", S, 70, 72, 1, "Waterfall", ["100k after tax"], "IRS"),
+ ("House Price to Income Since 1985 in One Chart", "priced_out", S, 62, 80, 1, "Ratio line", ["housing affordability"], "FRED; Census"),
+ ("Average Credit Card APR Since 1995 in One Chart", "math_of", S, 56, 70, 1, "Line chart", ["credit card apr"], "Fed G.19"),
+ ("The Cost of Waiting 10 Years to Invest", "math_of", S, 60, 76, 1, "Two curves", ["start investing early"], "calc"),
+ ("Daily Coffee vs Retirement: The Honest Math", "true_cost", S, 58, 78, 1, "Fair comparison, not a lecture", ["latte factor"], "calc"),
+ ("College Tuition vs Inflation Since 1980", "priced_out", S, 58, 76, 1, "Indexed lines", ["college tuition"], "NCES; BLS"),
+ ("Hours at Minimum Wage to Rent an Apartment", "paycheck", S, 58, 78, 1, "Bar chart by state", ["minimum wage rent"], "NLIHC"),
+ ("Gold vs the S&P 500 Since 1971 in One Chart", "myth_vs_data", S, 60, 72, 1, "Two indexed lines", ["gold vs stocks"], "FRED; S&P"),
+]
+
+out = []
+for t, p, k, s, v, e, angle, kw, src in IDEAS:
+    out.append({"title": t, "topic": t, "pillar": p, "kind": k, "angle": angle, "keywords": kw,
+                "audience": "22-45, US/UK/CA/AU, early-career and mid-career earners", "search_score": s,
+                "viral_score": v, "evergreen": bool(e), "est_minutes": 10 if k == L else 0.75,
+                "cost_usd": 0.6 if k == L else 0.15, "rationale": f"Data: {src}. Scores are editorial estimates.",
+                "source": "seed"})
+assert len(out) == 100, len(out)
+Path(__file__).resolve().parents[1].joinpath("data", "ideas_seed.json").write_text(json.dumps(out, indent=1))
+print(len(out), sum(o["kind"] == "long" for o in out), "long")
