@@ -6,6 +6,8 @@ session) can read the current state and continue where the last one stopped.
 from __future__ import annotations
 
 import json
+import os
+import re
 import sqlite3
 import threading
 from contextlib import contextmanager
@@ -177,6 +179,7 @@ def init(path: str | Path | None = None) -> sqlite3.Connection:
         _conn.execute("PRAGMA foreign_keys=ON")
         _conn.executescript(SCHEMA)
         _path = path
+        _scrub_existing()
         return _conn
 
 
@@ -207,9 +210,50 @@ def q1(sql: str, args: Iterable[Any] = ()) -> dict | None:
     return rows[0] if rows else None
 
 
+# ---------- secret redaction ----------
+# Error texts often contain request URLs (Telegram puts the bot token in the URL, Google API errors can
+# carry key=...). Nothing that is written to the database or printed may contain a secret.
+_SECRET_ENV = ("ANTHROPIC_API_KEY", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN", "YT_API_KEY", "FRED_API_KEY",
+               "TELEGRAM_BOT_TOKEN", "ELEVENLABS_API_KEY", "GOOGLE_TTS_API_KEY", "DASHBOARD_PASSWORD",
+               "DASHBOARD_SECRET")
+_SECRET_RE = [
+    (re.compile(r"(bot)\d{5,}:[A-Za-z0-9_-]{20,}"), r"\1***"),
+    (re.compile(r"((?:[?&]|\b)(?:key|api_key|access_token|refresh_token|client_secret)=)[^&\s\"'<>]+"), r"\1***"),
+    (re.compile(r"sk-ant-[A-Za-z0-9_-]{10,}"), "***"),
+    (re.compile(r"AIza[0-9A-Za-z_-]{20,}"), "***"),
+    (re.compile(r"ya29\.[0-9A-Za-z_.-]{10,}"), "***"),
+    (re.compile(r"1//0[0-9A-Za-z_-]{20,}"), "***"),
+    (re.compile(r"GOCSPX-[0-9A-Za-z_-]{10,}"), "***"),
+]
+
+
+def redact(text: Any) -> Any:
+    if not isinstance(text, str) or not text:
+        return text
+    for name in _SECRET_ENV:
+        v = os.environ.get(name, "")
+        if len(v) >= 8 and v in text:
+            text = text.replace(v, "***")
+    for rx, rep in _SECRET_RE:
+        text = rx.sub(rep, text)
+    return text
+
+
+def _scrub_existing():
+    """One pass over stored error texts, for rows written before redaction existed."""
+    for table, cols in (("events", ("message", "data")), ("jobs", ("error", "detail")), ("videos", ("error",))):
+        for col in cols:
+            for r in _conn.execute(f"SELECT rowid, {col} FROM {table} WHERE {col} LIKE '%bot%:%' OR {col} LIKE '%key=%' "
+                                   f"OR {col} LIKE '%sk-ant-%' OR {col} LIKE '%AIza%' OR {col} LIKE '%ya29.%' "
+                                   f"OR {col} LIKE '%1//0%' OR {col} LIKE '%GOCSPX-%' OR {col} LIKE '%token%'").fetchall():
+                clean = redact(r[1])
+                if clean != r[1]:
+                    _conn.execute(f"UPDATE {table} SET {col}=? WHERE rowid=?", (clean, r[0]))
+
+
 def ex(sql: str, args: Iterable[Any] = ()) -> int:
     with _lock:
-        cur = conn().execute(sql, tuple(args))
+        cur = conn().execute(sql, tuple(redact(a) for a in args))
         return cur.lastrowid
 
 
@@ -228,7 +272,7 @@ def set_setting(key: str, value: Any):
 def log(level: str, module: str, message: str, data: dict | None = None):
     ex("INSERT INTO events(ts,level,module,message,data) VALUES(?,?,?,?,?)",
        (now(), level, module, message, json.dumps(data or {}, default=str)))
-    print(f"[{level}] {module}: {message}", flush=True)
+    print(f"[{level}] {module}: {redact(message)}", flush=True)
 
 
 def log_decision(kind: str, summary: str, data: dict | None = None):
