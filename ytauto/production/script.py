@@ -288,8 +288,10 @@ def repair(script: dict, problems: list[str], kind: str, video_id: str | None) -
     return fixed
 
 
-def fact_check(script: dict, video_id: str | None = None) -> dict:
-    """Independent second pass with web search over every factual sentence."""
+def fact_check(script: dict, video_id: str | None = None, _round: int = 0) -> dict:
+    """Independent second pass with web search over every factual sentence.
+    If claims are wrong, the script is repaired and then checked again (once), so the stored
+    result always describes the script that will be rendered."""
     narration = "\n".join(f"[{i}] {s.get('narration', '')}" for i, s in enumerate(script["scenes"]))
     prompt = f"""You are a strict fact-checker for a finance education channel. Check every factual claim in this
 narration and these on-screen sources. Calculations based on clearly stated assumptions are fine (mark verified
@@ -304,11 +306,15 @@ NARRATION:
     res = llm.generate_json(sys, prompt, FACTCHECK_SCHEMA, web_search=True, max_searches=12, est_usd=0.6,
                             video_id=video_id, purpose="factcheck")
     wrong = [i for i in res["items"] if i["status"] == "wrong"]
+    history = script.get("_factcheck_history", [])
     script["_factcheck"] = res
-    if wrong:
+    if wrong and _round == 0:
         problems = [f"FACT ERROR: '{w['claim']}' -> correction: {w['correction']} ({w['evidence_url']})" for w in wrong]
-        script = repair(script, problems, script.get("kind", "long"), video_id)
-        script["_factcheck"] = res
+        kind = script.get("kind", "long")
+        script = repair(script, problems, kind, video_id)
+        script["kind"] = kind
+        script["_factcheck_history"] = history + [res]
+        return fact_check(script, video_id, _round=1)
     return script
 
 

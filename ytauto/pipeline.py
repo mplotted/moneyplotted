@@ -263,8 +263,18 @@ def produce_one(vid: str) -> str:
             if status == "qc_failed" and script is not None:
                 from .production import script as S
                 done = job(vid, "repair")
-                script = S.repair(script, v["qc"].get("errors", []), v["kind"], vid)
+                old_fc = script.get("_factcheck") or {}
+                problems = list(v["qc"].get("errors", []))
+                problems += [f"FACT ERROR: '{i['claim']}' -> correction: {i.get('correction', '')} ({i.get('evidence_url', '')})"
+                             for i in old_fc.get("items", []) if i.get("status") == "wrong"]
+                manual = script.get("_manual", False)
+                script = S.repair(script, problems, v["kind"], vid)
                 script["id"], script["kind"] = vid, v["kind"]
+                if old_fc.get("inherited_from_parent"):
+                    script["_factcheck"] = old_fc            # a Short cut from a checked long video
+                elif v["kind"] == "long" or old_fc.get("items") or not manual:
+                    script = S.fact_check(script, vid)       # every repaired script is checked again
+                    script["id"], script["kind"] = vid, v["kind"]
                 _save_script(v, script)
                 done()
             else:

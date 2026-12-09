@@ -200,6 +200,8 @@ def import_script(path: str, slot: str = "", kind: str = "long", parent: str | N
         vid = pipeline._new_video(kind, s, title, sc.get("pillar", "math_of"), parent_id=parent)
         v = db.get_video(vid)
     sc["id"], sc["kind"] = vid, kind
+    if not sc.get("_factcheck"):
+        sc["_manual"] = True   # hand-written and checked by a person; the LLM fact-check did not run on it
     pipeline._save_script(v, sc)
     db.update_video(vid, status="scripted", title=title)
     # the same topic must not come back from the idea pool as a second video

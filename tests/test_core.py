@@ -69,5 +69,36 @@ class Calendar(unittest.TestCase):
         self.assertGreaterEqual(kinds.count("short"), 6)
 
 
+class FactCheck(unittest.TestCase):
+    """The stored fact-check must describe the script that is rendered, not the one before a repair."""
+
+    def _script(self, text):
+        return {"kind": "long", "scenes": [{"narration": text}], "claims": [], "sources": []}
+
+    def test_repaired_script_is_checked_again(self):
+        from unittest import mock
+        from ytauto.production import script as S
+        wrong = {"items": [{"claim": "x", "status": "wrong", "correction": "y", "evidence_url": "u"}]}
+        ok = {"items": [{"claim": "y", "status": "verified", "correction": "", "evidence_url": "u"}]}
+        with mock.patch.object(S.llm, "generate_json", side_effect=[wrong, ok]) as gen, \
+                mock.patch.object(S, "repair", side_effect=lambda sc, p, k, v: self._script("fixed")):
+            out = S.fact_check(self._script("orig"), "t1")
+        self.assertEqual(gen.call_count, 2)
+        self.assertEqual(out["_factcheck"], ok)
+        self.assertEqual(out["_factcheck_history"], [wrong])
+        self.assertEqual(out["scenes"][0]["narration"], "fixed")
+
+    def test_only_one_repair_round(self):
+        from unittest import mock
+        from ytauto.production import script as S
+        wrong = {"items": [{"claim": "x", "status": "wrong", "correction": "y", "evidence_url": "u"}]}
+        with mock.patch.object(S.llm, "generate_json", side_effect=[wrong, wrong]) as gen, \
+                mock.patch.object(S, "repair", side_effect=lambda sc, p, k, v: self._script("fixed")) as rep:
+            out = S.fact_check(self._script("orig"), "t2")
+        self.assertEqual(gen.call_count, 2)
+        self.assertEqual(rep.call_count, 1)
+        self.assertEqual(out["_factcheck"], wrong)   # still wrong: QC will block it
+
+
 if __name__ == "__main__":
     unittest.main()

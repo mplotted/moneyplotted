@@ -171,6 +171,8 @@ def check(video: dict, script: dict, render: dict, meta: dict, autofix: bool = T
             errors.append(f"{len(wrong)} claim(s) flagged wrong by fact-check")
         if len(unver) > 2:
             warnings.append(f"{len(unver)} claim(s) unverified")
+    elif kind == "long" and not script.get("_manual"):
+        errors.append("no fact-check record: a long video is never published unchecked")
     elif not script.get("claims"):
         warnings.append("no fact-check record")
 
