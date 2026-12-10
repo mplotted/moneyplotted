@@ -74,8 +74,14 @@ def llm_cost(model: str, usage) -> float:
 
 
 # ---------- YouTube quota ----------
+def _quota_day() -> str:
+    """Google resets YouTube API quota at midnight Pacific Time, so the ledger uses that day."""
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
+
+
 def quota_used(api: str = "youtube") -> int:
-    r = db.q1("SELECT units FROM api_quota WHERE day=? AND api=?", (_today(), api))
+    r = db.q1("SELECT units FROM api_quota WHERE day=? AND api=?", (_quota_day(), api))
     return int(r["units"]) if r else 0
 
 
@@ -84,4 +90,4 @@ def quota_take(method: str, api: str = "youtube", n: int = 1):
     if quota_used(api) + units > YT_DAILY_QUOTA:
         raise BudgetExceeded(f"YouTube API daily quota would be exceeded by {method}")
     db.ex("INSERT INTO api_quota(day,api,units) VALUES(?,?,?) "
-          "ON CONFLICT(day,api) DO UPDATE SET units=units+excluded.units", (_today(), api, units))
+          "ON CONFLICT(day,api) DO UPDATE SET units=units+excluded.units", (_quota_day(), api, units))
