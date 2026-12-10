@@ -137,5 +137,16 @@ class BudgetPause(unittest.TestCase):
         self.assertEqual(saved["_factcheck"], ok)
 
 
+class Retention(unittest.TestCase):
+    def test_public_data_older_than_30_days_is_deleted(self):
+        from ytauto.research import competitors
+        db.ex("INSERT OR REPLACE INTO competitor_videos(video_id,channel_id,fetched_at) VALUES('old','c','2020-01-01T00:00:00+00:00')")
+        db.ex("INSERT OR REPLACE INTO competitor_videos(video_id,channel_id,fetched_at) VALUES('new','c',?)", (db.now(),))
+        competitors.purge_stale(30)
+        ids = {r["video_id"] for r in db.q("SELECT video_id FROM competitor_videos")}
+        self.assertNotIn("old", ids)
+        self.assertIn("new", ids)
+
+
 if __name__ == "__main__":
     unittest.main()

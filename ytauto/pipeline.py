@@ -441,7 +441,10 @@ def sync_youtube():
 # ------------------------------------------------------------------ housekeeping
 def cleanup_storage():
     """Delete local MP4s of videos that are public for 14+ days (YouTube keeps the master). Scripts,
-    metadata, captions and thumbnails are kept forever as project memory."""
+    metadata, captions and thumbnails are kept forever as project memory. Other channels' public
+    data that was not refreshed in 30 days is deleted (YouTube API Services policy)."""
+    from .research import competitors
+    competitors.purge_stale(30)
     keep = int(config.get("storage.keep_days", 14))
     cutoff = (datetime.now(UTC) - timedelta(days=keep)).isoformat()
     freed = 0

@@ -79,6 +79,21 @@ def resolve(yt, item: dict) -> str | None:
     return cid
 
 
+def purge_stale(days: int = 30) -> int:
+    """YouTube API Services policy: public data of other channels is not kept for more than 30 days
+    without being refreshed. Rows that were not fetched again within `days` are deleted."""
+    from datetime import timedelta
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).replace(microsecond=0).isoformat()
+    n = 0
+    for table, where in (("competitor_videos", "fetched_at IS NULL OR fetched_at < ?"),
+                         ("competitors", "fetched_at IS NOT NULL AND fetched_at < ?")):
+        n += db.q1(f"SELECT COUNT(*) c FROM {table} WHERE {where}", (cutoff,))["c"]
+        db.ex(f"DELETE FROM {table} WHERE {where}", (cutoff,))
+    if n:
+        db.log("info", "competitors", f"deleted {n} public-data row(s) not refreshed in {days} days")
+    return n
+
+
 def refresh(max_videos: int = 30) -> dict:
     yt = _service()
     done, new_outliers = 0, []
