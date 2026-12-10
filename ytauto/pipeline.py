@@ -469,7 +469,7 @@ def _stages():
     return [
         # name, function, every N hours, needs automation enabled
         ("telegram_commands", notify.process_commands, 0, False),
-        ("sync_youtube", sync_youtube, 1, False),
+        ("sync_youtube", sync_youtube, 0, False),  # 2 quota units; every run, so a video that just went public gets its comment
         ("ideas", ideas.ensure_pool, 12, True),
         ("plan", plan, 1, True),
         ("produce", produce_due, 0, True),
