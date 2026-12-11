@@ -8,6 +8,7 @@ Commands: /status /queue /ypp /costs /pause /resume /produce /ideas /approve <n>
 """
 from __future__ import annotations
 
+import html as html_lib
 import json
 
 import requests
@@ -15,7 +16,6 @@ import requests
 from . import config, db
 
 API = "https://api.telegram.org/bot{token}/{method}"
-ICON = {"error": "🔴", "action": "🟡", "warn": "🟠", "info": "🟢"}
 
 
 def configured() -> bool:
@@ -30,29 +30,110 @@ def _call(method: str, **params):
     return r.json()
 
 
-def send(text: str, silent: bool = False) -> bool:
+def send(text: str, silent: bool = False, html: bool = False) -> bool:
     if not configured():
         return False
-    for i in range(0, len(text), 3900):
-        _call("sendMessage", chat_id=config.secret("TELEGRAM_CHAT_ID"), text=text[i:i + 3900],
-              disable_web_page_preview=True, disable_notification=silent)
+    chunks, cur = [], ""
+    for line in text.split("\n"):      # split on line ends so HTML tags are never cut
+        if cur and len(cur) + len(line) + 1 > 3900:
+            chunks.append(cur)
+            cur = ""
+        cur = f"{cur}\n{line}" if cur else line
+    chunks.append(cur)
+    for c in chunks:
+        params = {"chat_id": config.secret("TELEGRAM_CHAT_ID"), "text": c,
+                  "disable_web_page_preview": True, "disable_notification": silent}
+        if html:
+            params["parse_mode"] = "HTML"
+        _call("sendMessage", **params)
     return True
 
 
+def _esc(t) -> str:
+    return html_lib.escape(str(t), quote=False)
+
+
+def _short(t: str, n: int = 110) -> str:
+    t = " ".join(str(t).split())
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + " …"
+
+
+def _data(r) -> dict:
+    d = r["data"] if "data" in r.keys() else None
+    if isinstance(d, dict):
+        return d
+    try:
+        return json.loads(d or "{}") or {}
+    except (TypeError, ValueError):
+        return {}
+
+
+def format_action(r) -> str:
+    """One owner action as its own clean message."""
+    d = _data(r)
+    if d.get("type") == "schedule":
+        yid = d.get("youtube_id", "")
+        when = d.get("when") or "hemen (saati geçti)"
+        return (f"📅 <b>ZAMANLAMA GEREKİYOR</b>\n\n"
+                f"🎬 <b>{_esc(d.get('title', ''))}</b>\n"
+                f"Tür: {_esc(d.get('kind', ''))}\n\n"
+                f"🕗 <b>{_esc(when)}</b>  (Türkiye saati)\n\n"
+                f"Nasıl: Studio'da aç → Görünürlük → Zamanla → bu saati gir → Zamanla\n"
+                f"Saat geçtiyse: hemen <i>Herkese açık</i> yap.\n\n"
+                f"👉 <a href=\"https://studio.youtube.com/video/{_esc(yid)}/edit\">Studio'da aç</a>")
+    if d.get("type") == "pin":
+        yid = d.get("youtube_id", "")
+        return (f"📌 <b>YORUMU SABİTLE</b>\n\n"
+                f"🎬 <b>{_esc(d.get('title', ''))}</b>\n"
+                f"Video yayında, kaynakları içeren ilk yorum gönderildi.\n\n"
+                f"Nasıl: videoyu aç → Yorumlar → kanalın yorumu → ⋮ → Sabitle\n\n"
+                f"👉 <a href=\"https://www.youtube.com/watch?v={_esc(yid)}\">Videoyu aç</a>")
+    return f"🟡 <b>YAPILACAK</b>\n\n{_esc(r['message'])}"
+
+
+def format_errors(rows) -> str:
+    lines = [f"• <b>{_esc(r['module'])}</b>: {_esc(_short(r['message'], 160))}" for r in rows]
+    return "🔴 <b>HATA</b>\n\n" + "\n".join(lines) + "\n\nSistem tekrar deneyecek; gerekirse ben düzeltirim."
+
+
+def format_warns(rows) -> str:
+    lines = [f"• {_esc(r['module'])}: {_esc(_short(r['message']))}" for r in rows[:5]]
+    more = f"\n• … ve {len(rows) - 5} uyarı daha" if len(rows) > 5 else ""
+    return "🟠 <b>Küçük uyarılar</b> (senden işlem gerekmiyor)\n\n" + "\n".join(lines) + more
+
+
 def flush() -> int:
-    """Push un-notified errors and required actions (and warnings, batched) to Telegram."""
+    """Push un-notified owner actions (one message each), errors and warnings (batched) to Telegram."""
     rows = db.q("SELECT * FROM events WHERE notified=0 AND level IN ('error','action','warn') ORDER BY id LIMIT 30")
     if not rows:
         return 0
     if configured():
-        urgent = [r for r in rows if r["level"] in ("error", "action")]
+        for r in rows:
+            if r["level"] == "action":
+                send(format_action(r), html=True)
+        errs = [r for r in rows if r["level"] == "error"]
+        if errs:
+            send(format_errors(errs), html=True)
         warns = [r for r in rows if r["level"] == "warn"]
-        lines = [f"{ICON[r['level']]} [{r['module']}] {r['message']}" for r in urgent]
         if warns:
-            lines.append(f"🟠 {len(warns)} uyarı: " + " | ".join(w["message"][:80] for w in warns[:5]))
-        send("Money, Plotted\n" + "\n".join(lines), silent=not urgent)
+            send(format_warns(warns), silent=True, html=True)
     db.ex(f"UPDATE events SET notified=1 WHERE id IN ({','.join(str(r['id']) for r in rows)})")
     return len(rows)
+
+
+def test_message() -> int:
+    """Send one example of each message type, clearly marked as a test."""
+    send("🧪 <b>TEST</b>: yeni bildirim görünümü.\nAşağıdaki 4 mesaj <b>örnektir</b>, işlem yapma.", html=True)
+    ex = {"module": "youtube", "level": "action"}
+    send(format_action({**ex, "message": "", "data": {"type": "schedule", "youtube_id": "ORNEK",
+                        "title": "Örnek: What a 1% fee costs over 40 years", "kind": "Short",
+                        "when": "13.12.2026 Pazar 20:00"}}), html=True)
+    send(format_action({**ex, "message": "", "data": {"type": "pin", "youtube_id": "ORNEK",
+                        "title": "Örnek: The saver who quit at 35 still wins", "kind": "Uzun video"}}), html=True)
+    send(format_errors([{"module": "örnek", "message": "Örnek hata mesajı: bağlantı zaman aşımına uğradı"}]), html=True)
+    send(format_warns([{"module": "analytics", "message": "Örnek uyarı: yeni video için izlenme verisi henüz yok"}]),
+         silent=True, html=True)
+    return 5
 
 
 # ------------------------------------------------------------------ remote control

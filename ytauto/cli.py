@@ -20,6 +20,7 @@
   report [daily|weekly]        print a report (and send it to Telegram with --send)
   auth-youtube [--local]       connect the channel (prints the steps for Android)
   telegram-chat-id             show chat ids that messaged your bot
+  telegram-test                send example notifications to Telegram
   set KEY VALUE                change a setting (e.g. automation.enabled false)
 """
 from __future__ import annotations
@@ -138,6 +139,9 @@ def main(argv=None):
     elif c == "telegram-chat-id":
         from . import notify
         print(notify.chat_id_helper())
+    elif c == "telegram-test":
+        from . import notify
+        print("sent", notify.test_message() if notify.configured() else 0)
     elif c == "set":
         config.set_override(a.args[0], _val(a.args[1]))
         print(f"{a.args[0]} = {config.get(a.args[0])}")

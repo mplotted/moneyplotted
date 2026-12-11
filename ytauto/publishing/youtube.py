@@ -227,14 +227,10 @@ def upload(video_id: str) -> str:
             db.log("warn", "youtube", f"{video_id}: {step.__name__} failed: {e}")
     if not audited:
         title = (v.get("meta") or {}).get("title") or v.get("title") or video_id
-        when = config.local_time(slot, with_us=True) if slot else "en kısa sürede"
-        db.log("action", "youtube",
-               f"YAYIN SAATİ: \"{title}\" ({'Short' if v['kind'] == 'short' else 'uzun video'}) özel olarak yüklendi.\n"
-               f"Zamanlayın: {when}.\n"
-               "YouTube Studio'da videoyu açın → Görünürlük → Zamanla → bu tarih ve saati girin "
-               "(saat dilimi İstanbul, GMT+3) → Zamanla.\n"
-               "Bu saat geçtiyse videoyu hemen Herkese açık yapın.\n"
-               f"https://studio.youtube.com/video/{yid}/edit", {"youtube_id": yid})
+        kind = "Short" if v["kind"] == "short" else "Uzun video"
+        db.log("action", "youtube", f"Zamanla: \"{title}\" ({kind}) → {config.local_time(slot) if slot else 'hemen'}",
+               {"type": "schedule", "youtube_id": yid, "title": title, "kind": kind,
+                "when": config.local_time(slot) if slot else "", "slot_at": slot or ""})
     return yid
 
 
@@ -285,7 +281,9 @@ def _first_comment(yt, yid, v):
     meta = dict(v.get("meta") or {})
     meta["comment_posted"] = True
     db.update_video(v["id"], meta=meta)
-    db.log("action", "youtube", f"{v['id']}: ilk yorum gönderildi; Studio'da sabitleyin (API sabitleyemez)", {"youtube_id": yid})
+    title = meta.get("title") or v.get("title") or v["id"]
+    db.log("action", "youtube", f"İlk yorumu sabitle: \"{title}\"",
+           {"type": "pin", "youtube_id": yid, "title": title, "kind": "Short" if v["kind"] == "short" else "Uzun video"})
 
 
 # ------------------------------------------------------------------ management

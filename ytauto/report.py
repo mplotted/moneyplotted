@@ -52,7 +52,7 @@ def daily_text() -> str:
         parts.append("Hatalar (24 saat):\n" + "\n".join(f"- {e['module']}: {e['message'][:120]}" for e in errs))
     acts = db.q("SELECT message FROM events WHERE level='action' AND ts >= datetime('now','-3 day') ORDER BY id DESC LIMIT 5")
     if acts:
-        parts.append("Sizden beklenenler:\n" + "\n".join(f"- {a['message'][:160]}" for a in acts))
+        parts.append("Sizden beklenenler:\n" + "\n".join(f"• {a['message'].splitlines()[0][:160]}" for a in acts))
     return "\n\n".join(parts)
 
 

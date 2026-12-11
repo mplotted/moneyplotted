@@ -9,7 +9,12 @@ name: automation-cycle
 on:
   schedule:
     - cron: "17 */2 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      telegram_test:
+        description: Send example Telegram notifications after the cycle
+        type: boolean
+        default: false
 concurrency:
   group: automation
   cancel-in-progress: false
@@ -90,6 +95,9 @@ jobs:
         run: python -c "from ytauto.production.tts import ensure_models; ensure_models()"
       - name: Run one cycle
         run: python -m ytauto.cli cycle
+      - name: Telegram test messages
+        if: inputs.telegram_test
+        run: python -m ytauto.cli telegram-test
       - uses: actions/cache/save@v4
         if: always()
         with:
