@@ -73,6 +73,8 @@ def sync(days: int = 90) -> dict:
     for v in ours.values():
         if v["kind"] != "long" or not v.get("published_at"):
             continue
+        if v["published_at"][:10] > (today - timedelta(days=3)).isoformat():
+            continue  # no retention data yet; the API answers a fresh video with HTTP 500
         last = db.q1("SELECT fetched_at FROM video_retention WHERE video_id=? LIMIT 1", (v["id"],))
         if last and last["fetched_at"] and last["fetched_at"] > (today - timedelta(days=7)).isoformat():
             continue
