@@ -292,7 +292,17 @@ def fact_check(script: dict, video_id: str | None = None, _round: int = 0, save=
     """Independent second pass with web search over every factual sentence.
     If claims are wrong, the script is repaired and then checked again (once), so the stored
     result always describes the script that will be rendered. `save(script)` keeps the repaired
-    script on disk before the second check, so a budget pause never throws paid work away."""
+    script on disk before the second check, so a budget pause never throws paid work away.
+    Problems found before a pause are saved as `_pending_problems` and repaired on resume, so a
+    second, different check can never wave through an error the first one found."""
+    pending = script.pop("_pending_problems", None)
+    if pending and _round == 0:
+        kind = script.get("kind", "long")
+        script = repair(script, pending, kind, video_id)
+        script["kind"] = kind
+        if save:
+            save(dict(script, _pending_factcheck=True))
+        return fact_check(script, video_id, _round=1)
     narration = "\n".join(f"[{i}] {s.get('narration', '')}" for i, s in enumerate(script["scenes"]))
     prompt = f"""You are a strict fact-checker for a finance education channel. Check every factual claim in this
 narration and these on-screen sources. Calculations based on clearly stated assumptions are fine (mark verified
@@ -312,6 +322,8 @@ NARRATION:
     if wrong and _round == 0:
         problems = [f"FACT ERROR: '{w['claim']}' -> correction: {w['correction']} ({w['evidence_url']})" for w in wrong]
         kind = script.get("kind", "long")
+        if save:   # if the repair is paused by the budget, the resume repairs exactly these problems
+            save(dict(script, _pending_factcheck=True, _pending_problems=problems))
         script = repair(script, problems, kind, video_id)
         script["kind"] = kind
         script["_factcheck_history"] = history + [res]

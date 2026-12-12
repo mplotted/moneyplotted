@@ -99,6 +99,28 @@ class FactCheck(unittest.TestCase):
         self.assertEqual(rep.call_count, 1)
         self.assertEqual(out["_factcheck"], wrong)   # still wrong: QC will block it
 
+    def test_pause_keeps_found_problems_for_the_resume(self):
+        from unittest import mock
+        from ytauto import costs
+        from ytauto.production import script as S
+        wrong = {"items": [{"claim": "x", "status": "wrong", "correction": "y", "evidence_url": "u"}]}
+        ok = {"items": [{"claim": "y", "status": "verified", "correction": "", "evidence_url": "u"}]}
+        saved = []
+        with mock.patch.object(S.llm, "generate_json", side_effect=[wrong]), \
+                mock.patch.object(S, "repair", side_effect=costs.BudgetExceeded("paused")):
+            with self.assertRaises(costs.BudgetExceeded):
+                S.fact_check(self._script("orig"), "t3", save=saved.append)
+        disk = saved[-1]
+        self.assertTrue(disk["_pending_problems"][0].startswith("FACT ERROR: 'x'"))
+        # resume: the saved problems are repaired first, then checked once; no fresh first check
+        with mock.patch.object(S.llm, "generate_json", side_effect=[ok]) as gen, \
+                mock.patch.object(S, "repair", side_effect=lambda sc, p, k, v: self._script("fixed")) as rep:
+            out = S.fact_check(dict(disk), "t3")
+        self.assertEqual(rep.call_args[0][1], disk["_pending_problems"])
+        self.assertEqual(gen.call_count, 1)
+        self.assertEqual(out["scenes"][0]["narration"], "fixed")
+        self.assertNotIn("_pending_problems", out)
+
 
 class BudgetPause(unittest.TestCase):
     """A budget pause keeps the paid repair and does not use up a try."""
