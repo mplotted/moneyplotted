@@ -153,7 +153,7 @@ def _recent_titles() -> str:
 def write_script(idea: dict, kind: str = "long", next_title: str = "", video_id: str | None = None) -> dict:
     lo, hi = config.get("content.long_target_minutes", [8, 12]) if kind == "long" else (0, 1)
     target = (f"LONG video, {lo}-{hi} minutes, 1,250-1,700 words, 14-24 scenes" if kind == "long" else
-              "SHORT (vertical), 35-55 seconds, 90-140 words, 3-5 scenes; headline <= 60 characters")
+              "SHORT (vertical), 35-50 seconds, 80-115 words (the voice reads about 135 words a minute; over 125 words runs past 55 s and fails QC), 3-5 scenes; headline <= 60 characters")
     prompt = f"""Write a complete production script.
 
 FORMAT: {target}
@@ -355,7 +355,7 @@ def derive_short(long_script: dict, index: int, video_id: str | None = None, tak
     Cheap: one call without web search. Each Short ends by pointing to the full video."""
     taken = taken or []
     prompt = f"""Turn ONE insight from this fact-checked long video into a standalone SHORT (vertical),
-35-55 seconds, 90-140 words, 3-5 scenes, headline <= 60 characters.
+35-50 seconds, 80-115 words (the voice reads about 135 words a minute; over 125 words runs past 55 s and fails QC), 3-5 scenes, headline <= 60 characters.
 Use ONLY facts, numbers and sources that appear in the long script below; do not add new facts.
 This is Short #{index + 1}. Pick a different insight from these already used: {json.dumps(taken)}.
 Open with the surprising number in the first sentence. The last sentence points to the full video
