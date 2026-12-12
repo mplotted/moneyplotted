@@ -1,0 +1,5 @@
+videos/
+*.lock
+secrets.env
+*-wal
+*-shm
