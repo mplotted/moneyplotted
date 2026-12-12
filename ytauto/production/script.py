@@ -55,7 +55,7 @@ STRUCTURE (long videos, 8-12 minutes, 1,250-1,700 words of narration):
 4. A practical "what this means for you" section.
 5. End card scene that points to a related video naturally. Last line: "Not financial advice, just the math."
 
-SHORTS (35-55 seconds, 90-140 words): 3-5 scenes, first sentence is the hook, one idea, one chart,
+SHORTS (35-50 seconds, 80-115 words): 3-5 scenes, first sentence is the hook, one idea, one chart,
 a clear payoff, and a final line that makes viewers want the long video. No "subscribe" begging.
 
 SCENES: Each scene is one visual + its narration (1-5 sentences). Allowed types and their visual_json fields:
@@ -230,8 +230,8 @@ def validate(script: dict, kind: str) -> list[str]:
         if len({s.get('type') for s in scenes}) < 5:
             p.append("not enough visual variety (need >= 5 scene types)")
     else:
-        if not (80 <= words <= 150):
-            p.append(f"short narration has {words} words; target 90-140")
+        if not (70 <= words <= 125):   # the voice reads ~135 words/min; more than 125 words passes 55 s
+            p.append(f"short narration has {words} words; target 80-115")
         if not (3 <= len(scenes) <= 6):
             p.append("short needs 3-5 scenes")
         if len(script.get("headline", "")) > 70:
