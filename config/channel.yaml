@@ -16,7 +16,7 @@ channel:
   ai_disclosure: "Visuals are generated from data; narration uses a synthetic (AI) voice."
 
 automation:
-  enabled: true                 # master switch (dashboard: Start/Stop)
+  enabled: false                # master switch (dashboard: Start/Stop). 19.12: sahibi nişi Türkçe komediye çeviriyor; İngilizce finans üretimi durduruldu
   starter_slot: "2026-12-10T15:00"   # first episode (audience time zone); used once by `init`
   produce_ahead_days: 3         # keep this many days of videos ready
   max_videos_per_cycle: 2       # safety cap per run
