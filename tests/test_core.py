@@ -172,3 +172,27 @@ class Retention(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StuckSchedule(unittest.TestCase):
+    """A scheduled video still private an hour after its slot is logged once, with YouTube's reason."""
+
+    def test_stuck_video_logged_once(self):
+        from unittest import mock
+        from ytauto.publishing import youtube as Y
+        vid = "2000-01-01-long-stuck-test"
+        db.ex("INSERT INTO videos(id,kind,status,slot_at,dir,attempts,title,youtube_id,created_at,updated_at) "
+              "VALUES(?,?,?,?,?,?,?,?,?,?)",
+              (vid, "long", "scheduled", "2000-01-01T20:00:00+00:00", "/tmp", 1, "t", "abc123", db.now(), db.now()))
+        item = {"id": "abc123", "status": {"privacyStatus": "private", "uploadStatus": "processed",
+                                           "publishAt": "2000-01-01T20:00:00Z"}, "snippet": {}}
+        with mock.patch.object(Y, "service"), mock.patch.object(Y, "_execute", return_value={"items": [item]}):
+            self.assertEqual(Y.sync_status(), 0)
+            Y.sync_status()
+        logs = db.q("SELECT message FROM events WHERE message LIKE ?", (f"%{vid}%herkese açık değil%",))
+        self.assertEqual(len(logs), 1)
+        self.assertIn("privacyStatus=private", logs[0]["message"])
+        self.assertEqual(db.get_video(vid)["status"], "scheduled")
+        with mock.patch.object(Y, "service"), mock.patch.object(Y, "_execute", return_value={"items": []}):
+            Y.sync_status()
+        self.assertIn("bulunamadı", db.get_video(vid)["meta"]["stuck_status"])

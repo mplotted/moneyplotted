@@ -331,6 +331,7 @@ def sync_status() -> int:
         by_id = {it["id"]: it for it in r.get("items", [])}
         for v in chunk:
             it = by_id.get(v["youtube_id"])
+            _report_stuck(v, it)
             if it and it["status"]["privacyStatus"] == "public":
                 db.update_video(v["id"], status="published",
                                 published_at=it["snippet"].get("publishedAt", db.now()))
@@ -340,6 +341,26 @@ def sync_status() -> int:
                 except Exception as e:
                     db.log("warn", "youtube", f"{v['id']}: first comment failed: {e}")
     return n
+
+
+def _report_stuck(v: dict, it: dict | None) -> None:
+    """A scheduled video whose slot passed an hour ago but is not public: log why, once per status."""
+    from datetime import datetime, timedelta, timezone
+    try:
+        due = datetime.fromisoformat(v["slot_at"]) + timedelta(hours=1) < datetime.now(timezone.utc)
+    except (TypeError, ValueError):
+        return
+    if not due or (it and it["status"].get("privacyStatus") == "public"):
+        return
+    st = it["status"] if it else {}
+    why = ("YouTube'da bulunamadı (silinmiş ya da kaldırılmış olabilir)" if not it else
+           ", ".join(f"{k}={st[k]}" for k in ("privacyStatus", "uploadStatus", "publishAt", "failureReason",
+                                                 "rejectionReason") if st.get(k)))
+    meta = dict(v.get("meta") or {})
+    if meta.get("stuck_status") != why:
+        meta["stuck_status"] = why
+        db.update_video(v["id"], meta=meta)
+        db.log("warn", "youtube", f"{v['id']} ({v['youtube_id']}): yayın saati geçti ama herkese açık değil: {why}")
 
 
 def fetch_comments(max_threads: int = 100) -> int:
